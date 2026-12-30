@@ -26,7 +26,10 @@ function drone(c,x,y,s,t,color=INK){
   c.restore();
 }
 
-// Hero: a night landscape with a second, hidden layer that only the searchlight shows
+// Hero: Manhattan at night, tinted. The searchlight shows the photo's own colours and hidden labels.
+// The drawn hills are the fallback if the photo does not load.
+const sky=new Image(),day=new Image();
+const ready=()=>sky.naturalWidth&&day.naturalWidth;
 function hero(){
   let base,scan,W,H,wide,g,dx,dy;
   const hill=(k,x)=>{const u=x/520;
@@ -65,6 +68,16 @@ function hero(){
       for(let k=0;k<3;k++)for(let j=0;j<9;j++){c.strokeStyle=j?'#5fa39c88':INK;c.beginPath();for(let x=0;x<=W;x+=8){const y=hill(k,x)+j*13;x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
       const topics=wide?[['GraphRAG',.50,.62],['Firmware',.60,.82],['RF signals',.68,.60],['AI agents',.77,.74],['CVE-2025-6982',.86,.88],['Brain waves',.93,.63]]
                        :[['GraphRAG',.2,.8],['Firmware',.5,.79],['Brain waves',.8,.8],['CVE-2025-6982',.3,.9],['RF signals',.78,.91]];
+      if(ready()){
+        const ih=wide?W*1.08*.6125:Math.max(H*.72,W*.8),iw=ih/.6125,ix=wide?0:Math.min(0,W*.72-iw*.52),iy=H*(wide?.14:.45);
+        const b2=base.getContext('2d'),r2=rng(7);
+        g=b2.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04191e');g.addColorStop(.75,'#1b666a');b2.fillStyle=g;b2.fillRect(0,0,W,H);
+        for(let i=0;i<W/10;i++){b2.globalAlpha=.2+r2()*.6;b2.fillStyle=INK;b2.beginPath();b2.arc(r2()*W,r2()*H*.55,r2()<.1?1.7:.9,0,TAU);b2.fill();}
+        b2.globalAlpha=1;
+        if(wide)for(const[x,y,q,col]of[[0,0,1,'#f3ead2'],[-.3,-.2,.2,'#ddd2b5'],[.25,.3,.26,'#ddd2b5'],[.35,-.35,.12,'#ddd2b5']]){b2.fillStyle=col;b2.beginPath();b2.arc(W*.9+x*36,H*.13+y*36,q*36,0,TAU);b2.fill();}
+        b2.drawImage(sky,ix,iy,iw,ih);
+        c.fillStyle='#fbd9a0';c.fillRect(0,0,W,H);c.drawImage(day,ix,iy,iw,ih);
+      }
       for(const[s,a,b]of topics){
         c.font=`700 ${wide?18:15}px ${FONT}`;const tw=c.measureText(s).width,x=clamp(W*a,tw/2+18,W-tw/2-18),y=H*b;
         c.fillStyle=CORAL;c.beginPath();c.roundRect(x-tw/2-12,y-17,tw+24,34,6);c.fill();
@@ -80,8 +93,8 @@ function hero(){
       c.drawImage(base,0,0,W,H);
       const half=wide?170:105,y0=dy+16;
       c.save();c.beginPath();c.moveTo(dx-5,y0);c.lineTo(dx-half,H);c.lineTo(dx+half,H);c.lineTo(dx+5,y0);c.closePath();c.clip();
-      const top=hill(0,dx)-60;c.save();c.beginPath();c.rect(0,top,W,H);c.clip();c.globalAlpha=.94;c.drawImage(scan,0,0,W,H);c.restore();
-      const b=c.createLinearGradient(0,y0,0,H);b.addColorStop(0,'#fff3d8cc');b.addColorStop(.35,'#fff3d844');b.addColorStop(1,'#fff3d800');
+      const top=ready()?0:hill(0,dx)-60;c.save();c.beginPath();c.rect(0,top,W,H);c.clip();c.globalAlpha=.94;c.drawImage(scan,0,0,W,H);c.restore();
+      const b=c.createLinearGradient(0,y0,0,H);b.addColorStop(0,'#fff3d8cc');b.addColorStop(.35,'#fff3d833');b.addColorStop(1,'#fff3d800');
       c.fillStyle=b;c.fillRect(0,0,W,H);c.restore();
       drone(c,dx,dy,wide?1.25:.85,t);
     }
@@ -214,6 +227,7 @@ const ro=new ResizeObserver(es=>{for(const e of es)size(all.find(o=>o.el===e.tar
 const io=new IntersectionObserver(es=>{for(const e of es)all.find(o=>o.el===e.target).seen=e.isIntersecting;});
 for(const o of all){ro.observe(o.el);io.observe(o.el);}
 document.addEventListener('visibilitychange',run);
+sky.onload=day.onload=()=>{if(ready())size(all.find(o=>o.hero));};sky.src='city-night.webp';day.src='city-day.webp';
 document.fonts?.ready.then(()=>all.forEach(size));
 
 const btn=document.getElementById('motion');
