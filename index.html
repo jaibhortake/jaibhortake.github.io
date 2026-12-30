@@ -25,6 +25,7 @@
   <nav aria-label="Sections">
     <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a>
   </nav>
+  <button id="find" type="button" aria-haspopup="dialog"><span aria-hidden="true">&gt;_</span> Find</button>
   <button id="motion" type="button" aria-pressed="true">Motion on</button>
 </header>
 
@@ -37,7 +38,7 @@
     <p class="quote">“Stay hungry, stay foolish.”</p>
     <p class="acts"><a class="btn" href="#projects">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a></p>
   </div>
-  <p class="hint">Move across the city to fly the drone.</p>
+  <p class="hint">Fly the drone with your pointer. Press / to find anything.</p>
 </section>
 
 <section class="band" id="experience">
@@ -177,8 +178,16 @@
   <h2>Contact</h2>
   <p class="mail"><a href="mailto:jairupeshbhortake@gmail.com">jairupeshbhortake<wbr>@gmail.com</a></p>
   <p class="acts"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="#top">Back to top</a></p>
-  <p class="credit"><span>© <span id="year">2026</span> Jai Bhortake. All rights reserved.</span><span>Skyline photo from Unsplash, edited</span></p>
+  <p class="credit"><span>© <span id="year">2026</span> Jai Bhortake. All rights reserved.</span></p>
 </footer>
+<dialog id="term" aria-label="Find anything on this page">
+  <div class="top"><span>jai@portfolio: ~</span><button id="shut" type="button">Close</button></div>
+  <label class="ask"><span aria-hidden="true">$ find</span><input id="q" type="text" placeholder="drone, python, neo4j, awards" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find on this page" aria-controls="out"></label>
+  <p id="say" role="status"></p>
+  <ul id="out"></ul>
+  <p class="keys">Try <button type="button">projects</button><button type="button">papers</button><button type="button">awards</button><button type="button">skills</button><button type="button">contact</button><button type="button">help</button></p>
+</dialog>
 <script src="script.js"></script>
+<script src="terminal.js"></script>
 </body>
 </html>

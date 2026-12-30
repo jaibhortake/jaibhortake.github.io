@@ -20,8 +20,32 @@ canvas{display:block;width:100%;touch-action:pan-y}
 .bar nav{display:flex}
 .bar nav a{padding:10px 12px;font-size:15px;text-decoration:none}
 .bar nav a:hover{color:var(--coral)}
-#motion{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
-#motion:hover{color:var(--ink);border-color:var(--soft)}
+#motion,#find{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+#motion:hover,#find:hover{color:var(--ink);border-color:var(--soft)}
+
+#find{color:var(--ink);border-color:var(--soft)}
+#find span{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--coral);font-weight:700}
+
+#term{width:min(720px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 48px));margin:min(12vh,96px) auto auto;padding:0;border:1px solid #3c6a6c;border-radius:12px;background:#020d0f;color:var(--ink);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;box-shadow:0 24px 80px #000a}
+#term[open]{display:flex;flex-direction:column}
+#term::backdrop{background:#031619d9}
+#term button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 6px 0 18px;background:#0c2a2e;color:var(--soft);font-size:14px}
+#shut{min-height:44px;padding:0 12px}
+#shut:hover,.keys button:hover{color:var(--coral)!important}
+.ask{display:flex;align-items:center;gap:12px;padding:10px 18px 4px;color:var(--coral);font-weight:700;white-space:nowrap}
+#q{flex:1;min-height:44px;font:inherit;font-weight:400;color:var(--ink);background:none;border:0;outline:0;caret-color:var(--coral)}
+#q::placeholder{color:#7f9f9c}
+#say{padding:0 18px 10px;font-size:14px;color:var(--soft);white-space:pre-line}
+#out{list-style:none;overflow-y:auto;flex:1 1 auto}
+#out button{display:block;width:100%;text-align:left;padding:10px 18px;border-left:3px solid transparent}
+#out small{display:block;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#out .on{background:#0f4d50;border-color:var(--coral)}
+#out mark{background:none;color:#ff9176;font-weight:700}
+.keys{padding:6px 12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.keys button{min-height:40px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}
+.found{outline:3px solid var(--coral);outline-offset:8px;border-radius:4px}
+.coral .found{outline-color:#240a04}
 
 .hero{position:relative;height:clamp(620px,calc(100svh - 60px),860px);overflow:hidden;background:#0b3a40}
 #scene{position:absolute;inset:0;height:100%}

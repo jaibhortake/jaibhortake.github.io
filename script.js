@@ -86,12 +86,15 @@ function hero(){
     },
     draw(c,t,p,still){
       const lo=wide?.5:.14,hi=wide?.94:.86;
-      let tx=lerp(lo,hi,.5+.5*Math.sin(t*.32+.9))*W,ty=H*(wide?.34:.565)+Math.sin(t*.9)*8;
-      if(p.on){tx=clamp(p.x,W*(wide?.44:.08),W*.96);ty=wide?clamp(p.y-150,H*.12,H*.46):H*.565;}
+      let tx=lerp(lo,hi,.5+.5*Math.sin(t*.32+.9))*W,ty=H*(wide?.34+.17*Math.sin(t*.53):.6+.09*Math.sin(t*.6));
+      if(p.on){ // follow the pointer in both directions, but stay clear of the name and links
+        ty=clamp(p.y,H*(wide?.1:.5),H*.76);
+        tx=clamp(p.x,wide?lerp(W*.55,W*.07,clamp((ty/H-.5)/.1,0,1)):W*.12,W*.94);
+      }
       const f=still?1:.06;dx=dx==null||still?tx:lerp(dx,tx,f);dy=dy==null||still?ty:lerp(dy,ty,f);
       if(dx>W)dx=tx;
       c.drawImage(base,0,0,W,H);
-      const half=wide?170:105,y0=dy+16;
+      const y0=dy+16,half=Math.max(wide?95:62,(wide?170:105)*(H-dy)/(H*(wide?.62:.42)));
       c.save();c.beginPath();c.moveTo(dx-5,y0);c.lineTo(dx-half,H);c.lineTo(dx+half,H);c.lineTo(dx+5,y0);c.closePath();c.clip();
       const top=ready()?0:hill(0,dx)-60;c.save();c.beginPath();c.rect(0,top,W,H);c.clip();c.globalAlpha=.94;c.drawImage(scan,0,0,W,H);c.restore();
       const b=c.createLinearGradient(0,y0,0,H);b.addColorStop(0,'#fff3d8cc');b.addColorStop(.35,'#fff3d833');b.addColorStop(1,'#fff3d800');
