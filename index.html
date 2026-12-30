@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jai Bhortake</title>
+<meta name="description" content="Jai Bhortake is a GenAI engineer and security researcher in Pune, India. Experience, projects, research and contact.">
+<meta property="og:title" content="Jai Bhortake">
+<meta property="og:description" content="GenAI engineer and security researcher. Experience, projects and research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaibhortake.github.io/">
+<meta property="og:image" content="https://jaibhortake.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jaibhortake.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23062429'/%3E%3Cpath d='M5 11h9M18 11h9M9 11v4h14v-4' stroke='%23eaf3ea' stroke-width='2.4' fill='none'/%3E%3Crect x='11' y='13' width='10' height='6' rx='3' fill='%23eaf3ea'/%3E%3Cpath d='M16 19l7 10H9z' fill='%23ff7350'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="me" href="#top">Jai Bhortake</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="motion" type="button" aria-pressed="true">Motion on</button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="scene" role="img" aria-label="A drone hovering over hills at night. Its searchlight reveals labels for the topics Jai works on."></canvas>
+  <div class="intro">
+    <h1>Jai Bhortake</h1>
+    <p class="role">GenAI engineer at Accionlabs and security researcher, based in Pune, India.</p>
+    <p>I build retrieval and agent systems, look for vulnerabilities in connected devices, and make hardware that reads the physical world, from drone signals to brain waves.</p>
+    <p class="acts"><a class="btn" href="#projects">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a></p>
+  </div>
+  <p class="hint">Move across the hills to fly the drone.</p>
+</section>
+
+<section class="band" id="experience">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li class="now"><p class="when">Jul 2026 to now</p><div><h3>GenAI Engineer</h3><p class="org">Accionlabs, Pune</p></div><p>Built a Case Intelligence system on GraphRAG and Neo4j that supports enterprise case search. Now contributing to agentic AI applications.</p></li>
+    <li><p class="when">Jan 2024 to Apr 2026</p><div><h3>Security Researcher</h3><p class="org">Center of Excellence in Complex and Nonlinear Dynamical Systems, Mumbai</p></div><p>Analysed known CVEs (N-day research) and ran vulnerability assessment and penetration tests on IoT devices. Worked on vulnerability research with LLMs and contributed to a drone security project funded by the Government of India.</p></li>
+    <li><p class="when">Jun to Jul 2025</p><div><h3>Embedded Systems Design Intern</h3><p class="org">KPIT Technologies, Pune</p></div><p>Designed an engine temperature monitor using ARM edge computing, MATLAB and temperature sensors, with live data and alerts to prevent overheating.</p></li>
+    <li><p class="when">May to Jul 2025</p><div><h3>Software Development Engineer Intern</h3><p class="org">Elasticrun, Pune</p></div><p>Built a multi-agent system with CrewAI that improves demand forecasts for logistics, using structured business knowledge from a SQL database.</p></li>
+    <li><p class="when">Mar to Apr 2025</p><div><h3>Software Trainee</h3><p class="org">Mitkat Advisory, Mumbai</p></div><p>Developed a risk assessment tool that predicts disruptions and gives location-specific recommendations. It combines historical data with API integrations to support security operations and incident response.</p></li>
+    <li><p class="when">Jun to Aug 2024</p><div><h3>Machine Learning Research Intern</h3><p class="org">COEP Technological University, Pune</p></div><p>Designed a CNN that detects plant diseases for precision agriculture with 97% accuracy, and wrote a peer-reviewed paper on the method and findings.</p></li>
+  </ol>
+</section>
+
+<section class="band deep" id="projects">
+  <h2>Projects</h2>
+  <p class="lead">Each drawing responds to your pointer or finger. They illustrate the idea and use made-up data.</p>
+
+  <article>
+    <canvas data-v="firmware" role="img" aria-label="Rows of firmware bytes. A scanning band reveals three weaknesses: buffer overflow, use-after-free and command injection."></canvas>
+    <div><h3>Firmware vulnerability detection with LLMs</h3>
+    <p>A pipeline that detects and classifies vulnerabilities in IoT firmware, maps them to CWE classes and suggests fixes. I validated it against DVRF and real CVEs, where it identified buffer overflows, use-after-free and command injection.</p>
+    <p class="big"><b>0.98</b> F1-score</p>
+    <p class="tools">EMBA, Ghidra, GPT-4o</p></div>
+  </article>
+
+  <article>
+    <canvas data-v="rag" role="img" aria-label="A question connected to four sources: a PDF page, an image, an audio timestamp and a video timestamp. One source is highlighted as the citation."></canvas>
+    <div><h3>Multimodal RAG system</h3>
+    <p>An offline search assistant that answers questions from PDFs, images, audio and video, and cites the exact page or timestamp. It combines semantic and keyword search with contextual retrieval and self-correcting search. I measured the gains with an evaluation framework.</p>
+    <p class="tools">Hybrid search, contextual retrieval, self-correction, evaluation</p>
+    <p class="code"><a href="https://github.com/jaibhortake/OmniRAG">Code: OmniRAG</a></p></div>
+  </article>
+
+  <article>
+    <canvas data-v="radar" role="img" aria-label="A radar sweep picking up drones and tracing the flight path of the one you steer."></canvas>
+    <div><h3>Drone detection and security platform</h3>
+    <p>One dashboard for spotting and studying drones: real-time visual detection, radio signal capture and analysis, Wi-Fi network scanning and DJI flight log analysis. It shows flight paths, telemetry and battery health.</p>
+    <p class="tools">YOLO11, HackRF, DJI flight logs</p>
+    <p class="code"><a href="https://github.com/jaibhortake/VAPT-SOC">Code: detection</a><a href="https://github.com/jaibhortake/fyp-main">Code: flight logs</a></p></div>
+  </article>
+
+  <article>
+    <canvas data-v="rust" role="img" aria-label="The same function in C++ and Rust, with a divider you can drag between them."></canvas>
+    <div><h3>Rust Migrator</h3>
+    <p>A tool that moves C++ and Python code to Rust. Code parsing and custom library mappings guide the LLM translation. Sandboxed differential testing then checks automatically that the Rust version behaves like the original.</p>
+    <p class="tools">Code parsing, LLM translation, differential testing</p>
+    <p class="code"><a href="https://github.com/jaibhortake/Rust-Migration-Pipeline">Code: Rust Migrator</a></p></div>
+  </article>
+
+  <article>
+    <canvas data-v="eeg" role="img" aria-label="Four moving brain wave bands that change as you move between relaxed and focused."></canvas>
+    <div><h3>Smart EEG headset</h3>
+    <p>A wearable that monitors brain activity and analyses stress, focus and cognitive state in real time. Embedded signal processing feeds AI-driven interpretation and visualisation. The headset device is patented in India.</p>
+    <p class="tools">EEG sensing, embedded signal processing, AI interpretation</p></div>
+  </article>
+  <h3 class="ph">More projects</h3>
+  <ul class="papers more">
+    <li><a href="https://github.com/jaibhortake/NLP-CVE-tool">ThreatLens</a><p>Maps a CVE to MITRE ATT&amp;CK techniques, shows the evidence and scores how urgently to patch it.</p></li>
+    <li><a href="https://github.com/jaibhortake/Docgraph">DocGraph</a><p>Checks each claim in a medical draft against the references it cites and shows the supporting passage.</p></li>
+    <li><a href="https://github.com/jaibhortake/drone_ids_dashboard">Drone intrusion detection</a><p>Watches live MAVLink traffic for cyber attacks on drones and sends alerts to a dashboard.</p></li>
+    <li><a href="https://github.com/jaibhortake/Pretrade-risk-gateway">FPGA pre-trade risk gateway</a><p>Checks every Nasdaq order in SystemVerilog hardware, designed for 10 GbE, and passes only safe ones.</p></li>
+    <li><a href="https://github.com/jaibhortake/Supplychain-forcasting">Supply chain forecasting</a><p>Predicts weekly sales, adjusts for events such as festivals and measures whether the adjustment helped.</p></li>
+    <li><a href="https://github.com/jaibhortake/Agentic-workflow">Agentic workflow</a><p>Makes an AI coding agent plan, build, review and verify its work, with checks and CI.</p></li>
+  </ul>
+</section>
+
+<section class="band coral" id="research">
+  <h2>Research and recognition</h2>
+  <div class="res">
+    <div class="cve">
+      <h3>CVE-2025-6982</h3>
+      <p>With Sushant Mane and Dr. Faruk Kazi at VJTI, I found and disclosed a hard-coded DES key in TP-Link Archer routers. An attacker could use it to decrypt the router’s configuration file, including its passwords. CMU CERT/CC published and credited the finding.</p>
+      <p><a href="https://kb.cert.org/vuls/id/554637">CERT/CC note VU#554637</a><br><a href="https://www.cve.org/CVERecord?id=CVE-2025-6982">CVE record</a></p>
+    </div>
+    <ul>
+      <li><b>4 peer-reviewed papers</b><span>Security, UAVs and deep learning; selected work below</span></li>
+      <li><b>Best Track Paper Award</b><span>ICNGAI 2025, Springer conference</span></li>
+      <li><b>Best Research Paper Award</b><span>National level, for work in deep learning</span></li>
+      <li><b>Indian patent 464480-001</b><span>Brain Monitoring Headset Device</span></li>
+      <li><b>Best Student Award, VJTI</b><span>For overall academic and extracurricular excellence</span></li>
+    </ul>
+  </div>
+  <h3 class="ph">Selected papers</h3>
+  <ul class="papers">
+    <li><a href="https://doi.org/10.1007/978-3-031-90723-4_27">Cyber-Physical Intrusion Detection System for UAVs</a><p>S. Mane, J. Bhortake, V. Wankhade, F. Kazi</p><p>Springer, Information Systems Engineering and Management, vol. 43, pp. 387–399, 2025</p></li>
+    <li><a href="https://www.preprints.org/manuscript/202510.0166">Automated IoT Firmware Vulnerability Detection Using Large Language Models</a><p>With S. Mane, V. Wankhade and F. Kazi</p><p>Preprint, 2025</p></li>
+    <li><a href="https://www.researchgate.net/publication/394627526_Enhancing_Precision_Agriculture_by_Plant_Disease_Detection_Using_Deep_Learning">Enhancing Precision Agriculture by Plant Disease Detection Using Deep Learning</a><p>J. Bhortake</p><p>Chapter in Smart IoT for Sustainable Development, pp. 198–210. <a class="s" href="https://github.com/jaibhortake/Plant-AI">Code</a></p></li>
+  </ul>
+</section>
+
+<section class="band" id="background">
+  <h2>Background</h2>
+  <div class="bg">
+    <div>
+      <h3>Education</h3>
+      <dl>
+        <dt>B.Tech, Electronics and Telecommunication Engineering</dt><dd>Veermata Jijabai Technological Institute (VJTI), Mumbai<br>Nov 2022 to May 2026</dd>
+        <dt>Higher Secondary Certificate</dt><dd>M.M. Junior College, Pune, 2022</dd>
+        <dt>Secondary School Certificate</dt><dd>Kendriya Vidyalaya Ganeshkhind, Pune, 2020</dd>
+      </dl>
+      <h3>Languages</h3>
+      <dl>
+        <dt>Marathi</dt><dd>Native</dd>
+        <dt>English and Hindi</dt><dd>Full working proficiency</dd>
+        <dt>French and Sanskrit</dt><dd>Basic</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Skills</h3>
+      <dl>
+        <dt>AI and data</dt><dd>Generative AI, machine learning, deep learning, data analysis</dd>
+        <dt>Languages</dt><dd>Python, C++, SQL</dd>
+        <dt>Security and networks</dt><dd>Cybersecurity, computer networks</dd>
+        <dt>Systems</dt><dd>Docker, AWS, Git, system design, DBMS, data structures and algorithms</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Certifications</h3>
+      <dl>
+        <dt>Oracle</dt><dd>Cloud Infrastructure Architect Professional</dd>
+        <dt>Neo4j</dt><dd>Certified Professional</dd>
+        <dt>Stanford University</dt><dd>Machine Learning</dd>
+        <dt>Google</dt><dd>Cybersecurity Professional; Generative AI and Large Language Models skill badge</dd>
+        <dt>NVIDIA</dt><dd>AI Applications</dd>
+        <dt>UC San Diego</dt><dd>Data Structures and Algorithms</dd>
+        <dt>University of Pennsylvania</dt><dd>Aerial Robotics</dd>
+        <dt>IIT Bombay</dt><dd>Entrepreneurship Program</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band deep" id="contact">
+  <h2>Contact</h2>
+  <p class="mail"><a href="mailto:jairupeshbhortake@gmail.com">jairupeshbhortake<wbr>@gmail.com</a></p>
+  <p class="acts"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="#top">Back to top</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

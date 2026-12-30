@@ -1,1 +1,5 @@
 # jaibhortake.github.io
+
+My portfolio website: https://jaibhortake.github.io
+
+Plain HTML, CSS and JavaScript with no build step. Edit `index.html` for text, `style.css` for looks and `script.js` for the drawings, then push to `main` to update the site.
