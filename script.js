@@ -230,6 +230,7 @@ document.addEventListener('visibilitychange',run);
 sky.onload=day.onload=()=>{if(ready())size(all.find(o=>o.hero));};sky.src='city-night.webp';day.src='city-day.webp';
 document.fonts?.ready.then(()=>all.forEach(size));
 
+document.getElementById('year').textContent=new Date().getFullYear();
 const btn=document.getElementById('motion');
 function show(){btn.textContent=moving?'Motion on':'Motion off';btn.setAttribute('aria-pressed',moving);document.documentElement.classList.toggle('still',!moving);}
 btn.addEventListener('click',()=>{moving=!moving;try{localStorage.setItem('motion',moving?'on':'off');}catch{}show();run();});
