@@ -18,6 +18,7 @@ each('#research .papers li',e=>add('papers',e,e.querySelector('a').textContent,e
 each('#research .all a',e=>add('links',e,e.textContent,e.textContent+' research profile'));
 each('.bg h3',h=>{const kind=low(h.textContent);for(let n=h.nextElementSibling;n&&n.tagName==='DL';n=n.nextElementSibling)n.querySelectorAll('dt').forEach(d=>add(kind,d,d.textContent,d.nextElementSibling.textContent));});
 each('.certs li',e=>add('certifications',e,e.textContent,e.textContent+' certificate'));
+each('.credly a',e=>add('certifications',e,e.textContent));
 each('#volunteering li',e=>add('volunteering',e,e.querySelector('h3').textContent));
 each('#contact .mail',e=>add('contact',e,'Email',e.textContent+' hire contact'));
 each('#contact .acts a:not([href="#top"])',e=>add('contact',e,e.textContent,e.textContent+' profile contact'));

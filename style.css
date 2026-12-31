@@ -147,3 +147,4 @@ article p{margin-top:14px;max-width:56ch}
   .intro{padding-top:32px}
 }
 @media(max-width:560px){.bg{grid-template-columns:minmax(0,1fr)}}
+.credly{margin-top:10px;font-weight:600}
