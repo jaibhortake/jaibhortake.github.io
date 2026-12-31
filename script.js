@@ -217,7 +217,7 @@ const views={
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let moving=!calm.matches,time=2,prev=0,raf=0;
 try{const s=localStorage.getItem('motion');if(s)moving=s==='on';}catch{}
-const all=[...document.querySelectorAll('canvas')].map(el=>{
+const all=[...document.querySelectorAll('canvas:not([data-lab])')].map(el=>{
   const o={el,c:el.getContext('2d'),v:el.id==='scene'?hero():views[el.dataset.v](),p:{x:0,y:0,on:false},seen:false,W:0,H:0,hero:el.id==='scene'};
   const target=o.hero?el.parentElement:el;
   const move=e=>{const b=el.getBoundingClientRect();o.p.x=e.clientX-b.left;o.p.y=e.clientY-b.top;o.p.on=true;if(!moving)paint(o);};
