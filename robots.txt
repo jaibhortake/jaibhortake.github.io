@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jaibhortake.github.io/sitemap.xml

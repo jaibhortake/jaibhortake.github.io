@@ -11,16 +11,18 @@ function add(kind,el,title,more=''){if(el&&title)items.push({kind,el,title:clean
 const each=(sel,f)=>document.querySelectorAll(sel).forEach(f);
 each('.jobs li',e=>add('experience',e,e.querySelector('h3').textContent+', '+e.querySelector('.org').textContent));
 each('#projects article',e=>add('projects',e,e.querySelector('h3').textContent));
-each('.more li',e=>add('projects',e,e.querySelector('a').textContent));
+each('#projects .more li',e=>add('projects',e,e.querySelector('a').textContent));
 each('.cve',e=>add('awards',e,e.querySelector('h3').textContent,e.textContent+' vulnerability security router'));
 each('.res li',e=>add('awards',e,e.querySelector('b').textContent));
 each('#research .papers li',e=>add('papers',e,e.querySelector('a').textContent,e.textContent+(/UAV/.test(e.textContent)?' drone':'')));
 each('#research .all a',e=>add('links',e,e.textContent,e.textContent+' research profile'));
 each('.bg h3',h=>{const kind=low(h.textContent);for(let n=h.nextElementSibling;n&&n.tagName==='DL';n=n.nextElementSibling)n.querySelectorAll('dt').forEach(d=>add(kind,d,d.textContent,d.nextElementSibling.textContent));});
+each('.certs li',e=>add('certifications',e,e.textContent,e.textContent+' certificate'));
+each('#volunteering li',e=>add('volunteering',e,e.querySelector('h3').textContent));
 each('#contact .mail',e=>add('contact',e,'Email',e.textContent+' hire contact'));
 each('#contact .acts a:not([href="#top"])',e=>add('contact',e,e.textContent,e.textContent+' profile contact'));
 
-const alias={project:'projects',work:'experience',jobs:'experience',job:'experience',paper:'papers',publications:'papers',research:'papers',award:'awards',recognition:'awards',skill:'skills',certification:'certifications',certificates:'certifications',certs:'certifications',email:'contact',hire:'contact'};
+const alias={project:'projects',work:'experience',jobs:'experience',job:'experience',paper:'papers',publications:'papers',research:'papers',award:'awards',recognition:'awards',skill:'skills',certification:'certifications',certificates:'certifications',certs:'certifications',volunteer:'volunteering',leadership:'volunteering',extra:'volunteering',email:'contact',hire:'contact'};
 const kinds=new Set(items.map(i=>i.kind));
 let hits=[],at=0;
 
@@ -52,7 +54,7 @@ function snippet(item,words){const b=item.body,k=Math.min(...words.map(w=>low(b)
 function render(){
   const v=low(clean(input.value));out.replaceChildren();hits=[];at=0;
   if(!v){say.textContent=`${items.length} things to find. Type a word, use the arrow keys, then press Enter.`;return;}
-  if(v==='help'){say.textContent='Type any word to search the whole page.\nSections: experience, projects, papers, awards, skills, certifications, education, languages, contact\nEnter opens a result. Esc closes. Press / to open this again.';return;}
+  if(v==='help'){say.textContent='Type any word to search the whole page.\nSections: experience, projects, papers, awards, skills, certifications, education, languages, volunteering, contact\nEnter opens a result. Esc closes. Press / to open this again.';return;}
   if(v==='exit'||v==='clear'){say.textContent='Press Enter.';return;}
   const{q,list}=search(v),words=q.split(' ').filter(Boolean);
   hits=list;
