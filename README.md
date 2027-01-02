@@ -11,3 +11,5 @@ Plain HTML, CSS and JavaScript with no build step. Each page is its own folder, 
 - `terminal.js` runs the Find window. It reads all pages, so new text is found by itself.
 
 The header and footer are repeated in every page, so change them in all six files. Push to `main` to update the site.
+
+After changing `style.css` or a `.js` file, change its `?v=` value in the pages that load it. Browsers then fetch the new file at once.

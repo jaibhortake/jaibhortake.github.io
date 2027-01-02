@@ -99,7 +99,7 @@ const gl=cv.getContext('webgl',{antialias:true,alpha:true});
 let W=0,H=0,D=1,ox=0,oy=0,sc=.5,yaw=VIEW[0][0],tilt=VIEW[0][1],time=0,prev=0,u={},px=0,py=0,ready=false,seen=true;
 const N=innerWidth<760?17000:30000;
 function start(){
-  const VS=`attribute vec3 a,b,d,e;attribute vec4 s,f,i;attribute float r;uniform float t,as,px,sc,from,to,g,dark;uniform vec2 rot,off;uniform vec3 a1,a2,b1,b2;varying float z,h,glow,pulsed;varying vec3 tint;
+  const VS=`attribute vec3 a,b,d,e;attribute vec4 s,f,i;attribute float r;uniform float t,as,px,sc,from,to,g;uniform vec2 rot,off;uniform vec3 a1,a2,b1,b2;varying float z,h,glow,pulsed;varying vec3 tint;
 float ramp(vec3 p){return smoothstep(-.75,.75,p.x*.45+p.y*.7+p.z*.45);}
 vec3 loose(){return 1.5*vec3(sin(r*91.+t*.3),.8*sin(r*57.+t*.4),cos(r*133.+t*.3));}
 vec3 at(float n){if(n<.5)return a;if(n<1.5)return b;if(n<2.5){if(s.w>.5){float q=d.x+t*9.*d.z;return vec3(s.x+cos(q)*s.z,d.y,s.y+sin(q)*s.z);}return d;}if(n<3.5)return e;if(n<4.5)return i.xyz;return loose();}
@@ -116,8 +116,8 @@ float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
 p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
 z=p.z;h=r;float k=3.4/(3.4-p.z);gl_Position=vec4((p.x*k*sc)/as+off.x,p.y*k*sc+off.y,0.,1.);gl_PointSize=px*k*((r>.97?1.9:1.15)+glow*(1.+1.6*step(.9,r)));}`;
   const FS=`precision mediump float;varying float z,h,glow,pulsed;varying vec3 tint;uniform vec3 hot,core;uniform float dark;
-void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float l=smoothstep(-.7,.75,z);vec3 k=mix(mix(tint,vec3(1.),.45*(1.-l)),mix(vec3(.3,.31,.36),vec3(1.),l),dark);k=mix(k,mix(hot,core,smoothstep(.55,1.,glow)),min(1.,mix(pulsed,glow,dark)*1.5));
-float v=max(mix(.3+.7*l,.1+.9*l,dark),glow*(.35+.65*l))*smoothstep(.5,.28,d);gl_FragColor=vec4(k*v,v*mix(1.,1.-.75*glow,dark));}`;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float l=smoothstep(-.7,.75,z);vec3 k=mix(mix(tint,vec3(1.),.22*(1.-l)),mix(vec3(.3,.31,.36),vec3(1.),l),dark);k=mix(k,mix(hot,core,smoothstep(.55,1.,glow)),min(1.,mix(pulsed,glow,dark)*1.5));
+float v=max(mix(.55+.45*l,.1+.9*l,dark),glow*(.35+.65*l))*smoothstep(.5,.28,d);gl_FragColor=vec4(k*v,v*mix(1.,1.-.75*glow,dark));}`;
   const pr=gl.createProgram();
   for(const[type,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o);}
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
@@ -139,7 +139,7 @@ function draw(){
   if(!ready||!W)return;
   const L=root.dataset.mode==='light';
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(u.t,time);gl.uniform1f(u.as,W/H);gl.uniform1f(u.px,D*(W<760?1.25:1.65));gl.uniform1f(u.sc,sc*fit);
+  gl.uniform1f(u.t,time);gl.uniform1f(u.as,W/H);gl.uniform1f(u.px,D*(W<760?1.25:1.65)*(L?1.3:1));gl.uniform1f(u.sc,sc*fit);
   gl.uniform1f(u.from,from);gl.uniform1f(u.to,to);gl.uniform1f(u.g,g);gl.uniform1f(u.dark,L?0:1);gl.uniform2f(u.rot,yaw+Math.sin(time*.45)*.42+px*.7,tilt+py*.45);gl.uniform2f(u.off,ox,oy);
   const A=COLOR[from]||COLOR[to],B=COLOR[to];
   gl.uniform3fv(u.a1,A[0]);gl.uniform3fv(u.a2,A[1]);gl.uniform3fv(u.b1,B[0]);gl.uniform3fv(u.b2,B[1]);
@@ -150,10 +150,10 @@ let tx=0,ty=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;}});
 document.addEventListener('pointerleave',()=>{tx=ty=0;});
 function frame(now){
-  requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(!seen)return;
-  time+=dt;left-=dt;if(left<=0)pick((cur+1)%5);
+  requestAnimationFrame(frame);const real=Math.min(1,(now-prev)/1000),dt=Math.min(.05,real);prev=now;if(!seen)return;
+  time+=dt;left-=real;if(left<=0)pick((cur+1)%5);
   tabs[cur].style.setProperty('--p',Math.max(0,Math.min(1,1-left/STAY)));
-  g=Math.min(1,g+dt/BUILD*(cur===to?1:3)); // hurry if another shape is waiting
+  g=Math.min(1,g+Math.min(.15,real)/BUILD*(cur===to?1:3)); // hurry if another shape is waiting
   if(g===1&&cur!==to){from=to;to=cur;g=0;}
   const f=1-Math.exp(-dt*2.4);yaw+=(VIEW[to][0]-yaw)*f;tilt+=(VIEW[to][1]-tilt)*f;fit+=(FIT[to]-fit)*f;px+=(tx-px)*f;py+=(ty-py)*f;
   draw();
