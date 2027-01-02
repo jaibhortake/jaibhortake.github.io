@@ -155,7 +155,7 @@ document.fonts?.ready.then(()=>all.forEach(size));
 document.getElementById('year').textContent=Math.max(2027,new Date().getFullYear());
 run();
 
-// Light and dark mode. Light is the default; a visitor's choice is remembered.
+// Light and dark mode. Dark is the default; a visitor's choice is remembered.
 const modeBtn=document.getElementById('mode');
 function setMode(m){
   const root=document.documentElement;if(root.dataset.mode!==m)root.dataset.mode=m;
