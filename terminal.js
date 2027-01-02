@@ -15,17 +15,17 @@ function collect(doc,page){
   all('#lab [role=tab]',e=>add('lab',e,e.textContent,e.textContent+' live demo tool '+({'tab-code':'C code security weakness CWE buffer overflow','tab-doc':'RAG text question passages','tab-signal':'EEG brain waves alpha beta theta delta'})[e.id]));
   all('.cve',e=>add('awards',e,e.querySelector('h2').textContent,e.textContent+' vulnerability security router'));
   all('.awards li',e=>add('awards',e,e.querySelector('b').textContent));
-  all('.papers li',e=>add('papers',e,e.querySelector('a').textContent,e.textContent+(/UAV/.test(e.textContent)?' drone':'')));
+  all('.papers li',e=>add('papers',e,e.querySelector('.t').textContent,e.textContent+(/UAV/.test(e.textContent)?' drone':'')));
   all('.profiles a',e=>add('links',e,e.textContent,e.textContent+' research profile'));
   all('.bg [data-kind]',h=>{for(let n=h.nextElementSibling;n&&n.tagName==='DL';n=n.nextElementSibling)n.querySelectorAll('dt').forEach(d=>add(h.dataset.kind,d,d.textContent,d.nextElementSibling.textContent));});
-  all('.certs li',e=>add('certifications',e,e.textContent,e.textContent+' certificate'));
+  all('.certs li',e=>add('certifications',e,e.querySelector('.t').textContent,e.textContent+' certificate'));
   all('.credly a',e=>add('certifications',e,e.textContent));
   all('.vol li',e=>add('volunteering',e,e.querySelector('h3').textContent));
   all('.mail',e=>add('contact',e,'Email',e.textContent+' hire contact'));
   all('.contact-links a',e=>add('contact',e,e.textContent,e.textContent+' profile contact'));
   return list;
 }
-const pages=['/experience/','/projects/','/lab/','/research/','/background/','/contact/'];
+const pages=['/','/experience/','/projects/','/research/','/background/','/contact/'];
 const here=location.pathname.replace(/index\.html$/,'');
 let items=[],kinds=new Set(),loading=null,missing=0;
 // The other pages are read the first time the window opens

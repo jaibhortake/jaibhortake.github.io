@@ -26,11 +26,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="me" href="/">Jai Bhortake</a>
-  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/" aria-current="page">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
+  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/" aria-current="page">Projects</a><a href="/#lab">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
   <div class="ctl">
-    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg></button>
     <button id="mode" type="button" aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-    <button id="motion" type="button" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
     <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>
   </div>
 </header>
@@ -43,7 +42,7 @@
     <p>A pipeline that finds weaknesses in the software inside routers and other IoT devices, names each one and suggests a fix. It needs only the firmware file, not the source code.</p>
     <p class="big"><b>0.98</b> F1-score</p>
     <p class="tools">EMBA, Ghidra, GPT-4o</p>
-    <p class="links"><a href="/lab/#tab-code">Try the code checker</a><a href="https://www.preprints.org/manuscript/202510.0166">Read the paper</a></p>
+    <p class="links"><a href="/#tab-code">Try the code checker</a><a href="https://www.preprints.org/manuscript/202510.0166">Read the paper</a></p>
   </div>
   <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>Device makers rarely publish their source code, so checking firmware usually means slow manual reverse engineering. This pipeline does the first pass automatically and writes a report that a security analyst can review.</p></div><div><h3>How it works</h3><ol><li>EMBA unpacks the firmware and picks out the program files worth checking.</li><li>Ghidra turns those programs back into readable, C-like code.</li><li>A GPT-4o agent reads that code, guided by the OWASP IoT Security Testing Guide.</li><li>Each finding gets a CWE class, an explanation and a suggested fix.</li></ol></div><div><h3>Results</h3><ul><li>F1-score of 0.98 in my validation.</li><li>Tested on Damn Vulnerable Router Firmware (DVRF), a purpose-built vulnerable program and programs with known CVEs.</li><li>Identified buffer overflows, use-after-free and command injection.</li></ul></div></div></details>
 </article>
@@ -52,7 +51,7 @@
   <div class="sum"><h2>Multimodal RAG system</h2>
     <p>OmniRAG is a search assistant that answers questions from your own PDFs, images, audio and video, and cites the exact page or second. It runs entirely offline.</p>
     <p class="tools">FastAPI, React, Qdrant, Ollama, Whisper, CLIP</p>
-    <p class="links"><a href="/lab/#tab-doc">Try document search</a><a href="https://github.com/jaibhortake/OmniRAG">Code: OmniRAG</a></p>
+    <p class="links"><a href="/#tab-doc">Try document search</a><a href="https://github.com/jaibhortake/OmniRAG">Code: OmniRAG</a></p>
   </div>
   <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>Ask in plain English and get an answer in which every claim links to its source. Click a citation to open the PDF page, or play the recording from that second. You can also search with a photo, or find an image by describing it. If the answer is not in your files, it says so.</p></div><div><h3>How it works</h3><ol><li>PDFs, images, speech and video scenes are turned into text and embeddings. Scanned pages go through OCR.</li><li>A router chooses how to search: by meaning, by exact words, by image, or a mix.</li><li>Results are merged and reranked. If the evidence is weak, it rewrites the question and searches again.</li><li>A local language model writes the answer, and citations to sources that do not exist are removed.</li></ol></div><div><h3>Good to know</h3><ul><li>Runs on a laptop with a 4 GB graphics card.</li><li>Every retrieval technique can be switched off, and an evaluation page shows what each one adds.</li><li>Also has voice input, saved chats and a knowledge graph across all files.</li></ul></div></div></details>
 </article>
@@ -80,7 +79,7 @@
   <div class="sum"><h2>Smart EEG headset</h2>
     <p>A wearable that monitors brain activity and analyses stress, focus and cognitive state in real time. The headset device is patented in India.</p>
     <p class="tools">EEG sensing, embedded signal processing, AI interpretation</p>
-    <p class="links"><a href="/lab/#tab-signal">Try the signal viewer</a></p>
+    <p class="links"><a href="/#tab-signal">Try the signal viewer</a></p>
   </div>
   <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>The headset picks up the small electrical signals the brain produces and turns them into something a person can read: how stressed, focused or relaxed they are at that moment.</p></div><div><h3>How it works</h3><ol><li>EEG sensors in the headset pick up brain activity.</li><li>Embedded signal processing prepares the signal on the device.</li><li>AI models interpret it as stress, focus and cognitive state.</li><li>The result is shown live.</li></ol></div><div><h3>Recognition</h3><ul><li>Indian Government Patent No. 464480-001, Brain Monitoring Headset Device.</li></ul></div></div></details>
 </article>
@@ -93,7 +92,7 @@
   <li class="project card" id="forecasting" data-rise><h3>Supply chain forecasting</h3><p>Predicts weekly sales, adjusts for real events and measures whether each adjustment helped.</p><p class="tools">FastAPI, React, TypeScript, Ollama</p><p class="links"><a href="https://github.com/jaibhortake/Supplychain-forcasting">Code: Supply chain forecasting</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Gives planners a likely sales range and a recommended stock level for each product and region. It began as a proof of concept during my internship at Elasticrun.</p></div><div><h4>How it works</h4><ol><li>A seasonal model learns normal demand from past sales.</li><li>Promotions, stockouts and Indian festivals such as Diwali adjust the forecast, with the reason shown.</li><li>It replays the last 52 weeks to show whether each step made the forecast better or worse.</li><li>Planners can test what-if cases and override a week, with a reason kept in an audit log.</li></ol></div></div></details></li>
   <li class="project card" id="agentic-workflow" data-rise><h3>Agentic workflow</h3><p>Makes an AI coding agent plan, build, review and verify its work like a careful team.</p><p class="tools">Python, Claude Code, Cursor, Codex, Gemini</p><p class="links"><a href="https://github.com/jaibhortake/Agentic-workflow">Code: Agentic workflow</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>One command adds the workflow to a new or existing project. You decide what to build, that decision is written down, and the finished work is checked against it.</p></div><div><h4>How it works</h4><ol><li>Sizes the task, so small changes skip the ceremony.</li><li>Writes a plan that you approve before any code changes.</li><li>Builds in phases with tests first, and stops if the plan has a gap.</li><li>Reviews until nothing is left to fix, then verifies with a fresh test run.</li></ol></div></div></details></li>
 </ul>
-<p class="next"><a href="/lab/">Next: Live lab</a></p>
+<p class="next"><a href="/research/">Next: Research</a></p>
 </main>
 
 <footer class="foot">

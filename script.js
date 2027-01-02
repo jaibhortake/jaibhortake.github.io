@@ -122,19 +122,18 @@ const views={
 
 // One loop draws only what is on screen
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-let moving=!calm.matches,time=2,prev=0,raf=0;
-try{const s=localStorage.getItem('motion');if(s)moving=s==='on';}catch{}
+let time=2,prev=0,raf=0;
 const all=[...document.querySelectorAll('canvas[data-v]')].map(el=>{
   const o={el,c:el.getContext('2d'),v:views[el.dataset.v](),p:{x:0,y:0,on:false},seen:false,W:0,H:0};
-  const move=e=>{const b=el.getBoundingClientRect();o.p.x=e.clientX-b.left;o.p.y=e.clientY-b.top;o.p.on=true;if(!moving)paint(o);};
+  const move=e=>{const b=el.getBoundingClientRect();o.p.x=e.clientX-b.left;o.p.y=e.clientY-b.top;o.p.on=true;};
   el.addEventListener('pointermove',move);el.addEventListener('pointerdown',move);
-  el.addEventListener('pointerleave',()=>{o.p.on=false;if(!moving)paint(o);});
+  el.addEventListener('pointerleave',()=>{o.p.on=false;});
   el.addEventListener('pointercancel',()=>{o.p.on=false;});
   return o;
 });
 function paint(o){
   if(!o.W)return;const d=o.d;o.c.setTransform(d,0,0,d,0,0);o.c.clearRect(0,0,o.W,o.H);
-  o.v.draw(o.c,time,o.p,o.W,o.H,!moving);
+  o.v.draw(o.c,time,o.p,o.W,o.H,false);
 }
 function size(o){
   const W=o.el.clientWidth,H=o.el.clientHeight;if(!W||!H)return;
@@ -144,9 +143,9 @@ function size(o){
 function loop(now){
   time+=Math.min(.05,(now-prev)/1000);prev=now;
   for(const o of all)if(o.seen)paint(o);
-  raf=moving&&!document.hidden?requestAnimationFrame(loop):0;
+  raf=!document.hidden?requestAnimationFrame(loop):0;
 }
-function run(){if(!raf&&moving&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(loop);}}
+function run(){if(!raf&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(loop);}}
 const ro=new ResizeObserver(es=>{for(const e of es)size(all.find(o=>o.el===e.target));});
 const io=new IntersectionObserver(es=>{for(const e of es)all.find(o=>o.el===e.target).seen=e.isIntersecting;});
 for(const o of all){ro.observe(o.el);io.observe(o.el);}
@@ -154,10 +153,7 @@ document.addEventListener('visibilitychange',run);
 document.fonts?.ready.then(()=>all.forEach(size));
 
 document.getElementById('year').textContent=Math.max(2027,new Date().getFullYear());
-const btn=document.getElementById('motion');
-function show(){btn.title=moving?'Pause animation':'Play animation';btn.setAttribute('aria-label',btn.title);document.documentElement.classList.toggle('still',!moving);}
-btn.addEventListener('click',()=>{moving=!moving;try{localStorage.setItem('motion',moving?'on':'off');}catch{}show();run();});
-show();run();
+run();
 
 // Light and dark mode. Automatic by local time until the visitor picks one; picking the automatic one again returns to automatic.
 const modeBtn=document.getElementById('mode'),auto=()=>{const h=new Date().getHours();return h>=6&&h<18?'light':'dark';};
@@ -183,7 +179,7 @@ matchMedia('(min-width: 861px)').addEventListener('change',()=>toggle(false));
 addEventListener('pageshow',()=>toggle(false));
 
 // Content below the fold rises into place once, as it is scrolled to
-if(moving&&'IntersectionObserver'in window){
+if(!calm.matches&&'IntersectionObserver'in window){
   const up=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');up.unobserve(e.target);}},{rootMargin:'0px 0px -8% 0px'});
   for(const el of document.querySelectorAll('[data-rise]'))if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('rise');up.observe(el);}
 }

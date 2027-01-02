@@ -14,7 +14,7 @@ tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>choose(t));t.addEventListener('focus',()=>choose(t));
   t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();tabs[(i+d+tabs.length)%tabs.length].focus();}});
 });
-// A link such as /lab/#tab-doc opens that tool
+// A link such as /#tab-doc opens that tool
 const wanted=()=>{const t=tabs.find(t=>'#'+t.id===location.hash);if(t)choose(t);};addEventListener('hashchange',wanted);
 
 // ---- 1. Code checker

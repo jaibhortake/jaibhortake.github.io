@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jai Bhortake</title>
-<meta name="description" content="Jai Bhortake: AI, Security, Embedded Systems and Chip Design. Experience, projects, research and contact.">
+<meta name="description" content="Jai Bhortake: AI, Security, Embedded Systems, Chip Design and Telecommunication. Experience, projects, research and contact.">
 <meta property="og:title" content="Jai Bhortake">
-<meta property="og:description" content="Jai Bhortake: AI, Security, Embedded Systems and Chip Design. Experience, projects, research and contact.">
+<meta property="og:description" content="Jai Bhortake: AI, Security, Embedded Systems, Chip Design and Telecommunication. Experience, projects, research and contact.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaibhortake.github.io/">
 <meta property="og:image" content="https://jaibhortake.github.io/preview.png">
@@ -21,35 +21,90 @@
 // Pick light (6 am to 6 pm, visitor's local time) or dark before the page is drawn
 {let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
 // Links to the old one-page site, such as /#projects, go to the new pages
-{const p={experience:'experience',projects:'projects',lab:'lab',research:'research',background:'background',volunteering:'background',contact:'contact'}[location.hash.slice(1)];if(p)location.replace('/'+p+'/');}
+{const p={experience:'experience',projects:'projects',research:'research',background:'background',volunteering:'background',contact:'contact'}[location.hash.slice(1)];if(p)location.replace('/'+p+'/');}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://jaibhortake.github.io/","mainEntity":{"@type":"Person","name":"Jai Bhortake","url":"https://jaibhortake.github.io/","jobTitle":"GenAI Engineer","worksFor":{"@type":"Organization","name":"Accionlabs"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"knowsAbout":["Generative AI","Cybersecurity","Embedded systems","Chip design","Machine learning"],"sameAs":["https://www.linkedin.com/in/jai-bhortake","https://github.com/jaibhortake","https://scholar.google.com/citations?user=wswxxr4AAAAJ","https://www.researchgate.net/profile/Jai-Bhortake","https://sciprofiles.com/profile/4741532","https://www.credly.com/users/jai-bhortake"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://jaibhortake.github.io/","mainEntity":{"@type":"Person","name":"Jai Bhortake","url":"https://jaibhortake.github.io/","jobTitle":"GenAI Engineer","worksFor":{"@type":"Organization","name":"Accionlabs"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"knowsAbout":["Generative AI","Cybersecurity","Embedded systems","Chip design","Telecommunication","Machine learning"],"sameAs":["https://www.linkedin.com/in/jai-bhortake","https://github.com/jaibhortake","https://scholar.google.com/citations?user=wswxxr4AAAAJ","https://www.researchgate.net/profile/Jai-Bhortake","https://sciprofiles.com/profile/4741532","https://www.credly.com/users/jai-bhortake"]}}
 </script>
 </head>
 <body id="top" class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="me" href="/">Jai Bhortake</a>
-  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
+  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/#lab">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
   <div class="ctl">
-    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg></button>
     <button id="mode" type="button" aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-    <button id="motion" type="button" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
     <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>
   </div>
 </header>
 
 <main id="main">
 <section class="hero">
-  <canvas id="scene" role="img" aria-label="A cloud of points that forms a brain, a lock, a drone and a chip."></canvas>
+  <canvas id="scene" role="img" aria-label="A cloud of points that forms a brain, a lock, a drone, a chip and a satellite."></canvas>
   <h1>Jai Bhortake</h1>
   <p class="quote">“Stay Hungry, Stay Foolish.”</p>
   <div id="stage"></div>
   <div class="panel">
-    <div class="topics" role="group" aria-label="What I work on"><button type="button" aria-pressed="true">AI</button><button type="button" aria-pressed="false">Security</button><button type="button" aria-pressed="false">Embedded Systems</button><button type="button" aria-pressed="false">Chip Design</button></div>
+    <div class="topics" role="group" aria-label="What I work on"><button type="button" aria-pressed="true">AI</button><button type="button" aria-pressed="false">Security</button><button type="button" aria-pressed="false">Embedded Systems</button><button type="button" aria-pressed="false">Chip Design</button><button type="button" aria-pressed="false">Telecommunication</button></div>
     <p class="acts"><a class="btn" href="/projects/">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a></p>
     <p class="links"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="https://sciprofiles.com/profile/4741532">SciProfiles</a><a href="https://www.credly.com/users/jai-bhortake">Credly</a></p>
+  </div>
+</section>
+<section class="labs" id="lab">
+  <h2>Live lab</h2>
+  <p class="lead">Three small tools to try with your own input. They run in your browser, so nothing you type leaves your device.</p>
+  <div class="tabs" role="tablist" aria-label="Lab tools">
+    <button type="button" role="tab" id="tab-code" aria-controls="lab-code" aria-selected="true">Code checker</button>
+    <button type="button" role="tab" id="tab-doc" aria-controls="lab-doc" aria-selected="false" tabindex="-1">Document search</button>
+    <button type="button" role="tab" id="tab-signal" aria-controls="lab-signal" aria-selected="false" tabindex="-1">Signal viewer</button>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-code" aria-labelledby="tab-code">
+    <div>
+      <label class="lbl" for="src">Paste C code, or edit this example</label>
+      <div class="ed"><div id="gut" aria-hidden="true"></div><textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000"></textarea></div>
+      <p class="picks"><button type="button" data-sample="router">Router login</button><button type="button" data-sample="memory">Memory bug</button><button type="button" data-sample="safe">Safer code</button></p>
+    </div>
+    <div>
+      <p class="say" id="code-say" role="status"></p>
+      <ol class="res-list" id="finds"></ol>
+    </div>
+    <p class="note">A simple pattern check that can miss bugs or flag safe code. My firmware research goes further, using EMBA, Ghidra and GPT-4o.</p>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-doc" aria-labelledby="tab-doc" hidden>
+    <div>
+      <label class="lbl" for="doc">Paste any text, or use this made-up pump manual</label>
+      <textarea id="doc" spellcheck="false" maxlength="40000"></textarea>
+    </div>
+    <div>
+      <label class="lbl" for="ques">Your question</label>
+      <input id="ques" type="text" value="When does the pump need service?" autocomplete="off" maxlength="200">
+      <p class="picks"><button type="button" data-ask>Why is there a grinding noise?</button><button type="button" data-ask>Which oil should I use?</button><button type="button" data-ask>What is the warranty?</button></p>
+      <p class="say" id="doc-say" role="status"></p>
+      <ol class="res-list" id="hits"></ol>
+    </div>
+    <p class="note">This demo ranks passages by matching words. OmniRAG also searches by meaning, and covers images, audio and video.</p>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-signal" aria-labelledby="tab-signal" hidden>
+    <div>
+      <p class="lbl">Mix a brain signal</p>
+      <div class="sliders">
+        <label for="delta"><span>Delta <small>1 to 4 Hz</small></span><input id="delta" type="range" min="0" max="100" value="20"><output id="delta-v" for="delta">20</output></label>
+        <label for="theta"><span>Theta <small>4 to 8 Hz</small></span><input id="theta" type="range" min="0" max="100" value="25"><output id="theta-v" for="theta">25</output></label>
+        <label for="alpha"><span>Alpha <small>8 to 13 Hz</small></span><input id="alpha" type="range" min="0" max="100" value="85"><output id="alpha-v" for="alpha">85</output></label>
+        <label for="beta"><span>Beta <small>13 to 30 Hz</small></span><input id="beta" type="range" min="0" max="100" value="15"><output id="beta-v" for="beta">15</output></label>
+        <label for="noise"><span>Noise <small>hiss and mains hum</small></span><input id="noise" type="range" min="0" max="100" value="20"><output id="noise-v" for="noise">20</output></label>
+      </div>
+      <p class="picks"><button type="button" data-mood="relaxed">Relaxed</button><button type="button" data-mood="focused">Focused</button><button type="button" data-mood="drowsy">Drowsy</button></p>
+    </div>
+    <div>
+      <p class="say" id="sig-say" role="status"></p>
+      <canvas id="sig" data-lab role="img" aria-label="Four seconds of the mixed signal, then the delta, theta, alpha and beta waves separated from it."></canvas>
+    </div>
+    <p class="note">The signal is generated, not recorded from a person. A Fourier transform separates the bands and removes the mains hum.</p>
   </div>
 </section>
 </main>
@@ -67,6 +122,7 @@
 </dialog>
 <script src="/script.js"></script>
 <script src="/home.js"></script>
+<script src="/lab.js"></script>
 <script src="/terminal.js"></script>
 </body>
 </html>
