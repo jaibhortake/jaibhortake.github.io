@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>
-// Pick light (6 am to 6 pm, visitor's local time) or dark before the page is drawn
-{let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
+// Light mode unless the visitor has picked dark, set before the page is drawn
+try{if(localStorage.getItem('mode')==='dark')document.documentElement.dataset.mode='dark';}catch{}
 </script>
 </head>
 <body id="top">

@@ -155,20 +155,17 @@ document.fonts?.ready.then(()=>all.forEach(size));
 document.getElementById('year').textContent=Math.max(2027,new Date().getFullYear());
 run();
 
-// Light and dark mode. Automatic by local time until the visitor picks one; picking the automatic one again returns to automatic.
-const modeBtn=document.getElementById('mode'),auto=()=>{const h=new Date().getHours();return h>=6&&h<18?'light':'dark';};
-let picked=null;try{picked=localStorage.getItem('mode');}catch{}
+// Light and dark mode. Light is the default; a visitor's choice is remembered.
+const modeBtn=document.getElementById('mode');
 function setMode(m){
   const root=document.documentElement;if(root.dataset.mode!==m)root.dataset.mode=m;
   modeBtn.title=m==='light'?'Dark mode':'Light mode';modeBtn.setAttribute('aria-label','Switch to '+modeBtn.title.toLowerCase());
 }
 modeBtn.addEventListener('click',()=>{
-  const m=document.documentElement.dataset.mode==='light'?'dark':'light';picked=m===auto()?null:m;
-  try{picked?localStorage.setItem('mode',picked):localStorage.removeItem('mode');}catch{}
-  setMode(m);
+  const m=document.documentElement.dataset.mode==='light'?'dark':'light';setMode(m);
+  try{localStorage.setItem('mode',m);}catch{}
 });
-setMode(picked||auto());
-setInterval(()=>{if(!picked)setMode(auto());},60000);
+setMode(document.documentElement.dataset.mode);
 
 // Menu on small screens
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
