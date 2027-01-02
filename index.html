@@ -6,269 +6,66 @@
 <title>Jai Bhortake</title>
 <meta name="description" content="Jai Bhortake: AI, Security and Embedded Systems. Experience, projects, research and contact.">
 <meta property="og:title" content="Jai Bhortake">
-<meta property="og:description" content="AI, Security and Embedded Systems. Experience, projects and research.">
+<meta property="og:description" content="Jai Bhortake: AI, Security and Embedded Systems. Experience, projects, research and contact.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaibhortake.github.io/">
 <meta property="og:image" content="https://jaibhortake.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jaibhortake.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23062429'/%3E%3Cpath d='M5 11h9M18 11h9M9 11v4h14v-4' stroke='%23eaf3ea' stroke-width='2.4' fill='none'/%3E%3Crect x='11' y='13' width='10' height='6' rx='3' fill='%23eaf3ea'/%3E%3Cpath d='M16 19l7 10H9z' fill='%23ff7350'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M5 11h9M18 11h9M9 11v4h14v-4' stroke='%23f5f5f7' stroke-width='2.4' fill='none'/%3E%3Crect x='11' y='13' width='10' height='6' rx='3' fill='%23f5f5f7'/%3E%3Cpath d='M16 19l7 10H9z' fill='%23ff7350'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
 <script>
 // Pick light (6 am to 6 pm, visitor's local time) or dark before the page is drawn
 {let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
+// Links to the old one-page site, such as /#projects, go to the new pages
+{const p={experience:'experience',projects:'projects',lab:'lab',research:'research',background:'background',volunteering:'background',contact:'contact'}[location.hash.slice(1)];if(p)location.replace('/'+p+'/');}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://jaibhortake.github.io/","mainEntity":{"@type":"Person","name":"Jai Bhortake","url":"https://jaibhortake.github.io/","jobTitle":"GenAI Engineer","worksFor":{"@type":"Organization","name":"Accionlabs"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"knowsAbout":["Generative AI","Cybersecurity","Embedded systems","Machine learning"],"sameAs":["https://www.linkedin.com/in/jai-bhortake","https://github.com/jaibhortake","https://scholar.google.com/citations?user=wswxxr4AAAAJ","https://www.researchgate.net/profile/Jai-Bhortake","https://sciprofiles.com/profile/4741532","https://www.credly.com/users/jai-bhortake"]}}
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="me" href="#top">Jai Bhortake</a>
-  <nav aria-label="Sections">
-    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a>
-  </nav>
-  <button id="find" type="button" aria-haspopup="dialog"><span aria-hidden="true">&gt;_</span> Find</button>
-  <button id="mode" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><span>Light mode</span></button>
-  <button id="motion" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg><span>Motion on</span></button>
+<header class="bar" id="top">
+  <a class="me" href="/">Jai Bhortake</a>
+  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
+  <div class="ctl">
+    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="mode" type="button" aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button id="motion" type="button" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>
+  </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero">
   <canvas id="scene" role="img" aria-label="A drone flying over the Manhattan skyline. Its searchlight reveals labels for the topics Jai works on."></canvas>
   <div class="intro">
     <h1>Jai Bhortake</h1>
     <p class="role">AI, Security and Embedded Systems</p>
     <p class="quote">“Stay Hungry, Stay Foolish.”</p>
-    <p class="acts"><a class="btn" href="#projects">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a></p>
+    <p class="acts"><a class="btn" href="/projects/">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="https://sciprofiles.com/profile/4741532">SciProfiles</a><a href="https://www.credly.com/users/jai-bhortake">Credly</a></p>
   </div>
   <p class="hint">Fly the drone with your pointer. Press / to find anything.</p>
 </section>
-
-<section class="band" id="experience">
-  <h2>Experience</h2>
-  <ol class="jobs">
-    <li class="now"><p class="when">Jul 2026 to Present</p><div><h3>GenAI Engineer</h3><p class="org">Accionlabs, Pune</p></div><p>Built a Case Intelligence system on GraphRAG and Neo4j that supports enterprise case search. Now contributing to agentic AI applications.</p></li>
-    <li><p class="when">Jan 2024 to Apr 2026</p><div><h3>Security Researcher</h3><p class="org">Center of Excellence in Complex and Nonlinear Dynamical Systems, Mumbai</p></div><p>Analysed known CVEs (N-day research) and ran vulnerability assessment and penetration tests on IoT devices. Worked on vulnerability research with LLMs and contributed to a drone security project funded by the Government of India.</p></li>
-    <li><p class="when">Jun to Jul 2025</p><div><h3>Embedded Systems Design Intern</h3><p class="org">KPIT Technologies, Pune</p></div><p>Designed an engine temperature monitor using ARM edge computing, MATLAB and temperature sensors, with live data and alerts to prevent overheating.</p></li>
-    <li><p class="when">May to Jul 2025</p><div><h3>Software Development Engineer Intern</h3><p class="org">Elasticrun, Pune</p></div><p>Built a multi-agent system with CrewAI that improves demand forecasts for logistics, using structured business knowledge from a SQL database.</p></li>
-    <li><p class="when">Mar to Apr 2025</p><div><h3>Software Trainee</h3><p class="org">Mitkat Advisory, Mumbai</p></div><p>Developed a risk assessment tool that predicts disruptions and gives location-specific recommendations. It combines historical data with API integrations to support security operations and incident response.</p></li>
-    <li><p class="when">Jun to Aug 2024</p><div><h3>Machine Learning Research Intern</h3><p class="org">COEP Technological University, Pune</p></div><p>Designed a CNN that detects plant diseases for precision agriculture with 97% accuracy, and wrote a peer-reviewed paper on the method and findings.</p></li>
-  </ol>
-</section>
-
-<section class="band deep" id="projects">
-  <h2>Projects</h2>
-
-  <article>
-    <canvas data-v="firmware" role="img" aria-label="Rows of firmware bytes. A scanning band reveals three weaknesses: buffer overflow, use-after-free and command injection."></canvas>
-    <div><h3>Firmware vulnerability detection with LLMs</h3>
-    <p>A pipeline that detects and classifies vulnerabilities in IoT firmware, maps them to CWE classes and suggests fixes. I validated it against DVRF and real CVEs, where it identified buffer overflows, use-after-free and command injection.</p>
-    <p class="big"><b>0.98</b> F1-score</p>
-    <p class="tools">EMBA, Ghidra, GPT-4o</p>  <p class="code"><a href="#lab" data-tool="tab-code">Try the code checker</a></p>
-    </div>
-  </article>
-
-  <article>
-    <canvas data-v="rag" role="img" aria-label="A question connected to four sources: a PDF page, an image, an audio timestamp and a video timestamp. One source is highlighted as the citation."></canvas>
-    <div><h3>Multimodal RAG system</h3>
-    <p>An offline search assistant that answers questions from PDFs, images, audio and video, and cites the exact page or timestamp. It combines semantic and keyword search with contextual retrieval and self-correcting search. I measured the gains with an evaluation framework.</p>
-    <p class="tools">Hybrid search, contextual retrieval, self-correction, evaluation</p>
-    <p class="code"><a href="#lab" data-tool="tab-doc">Try document search</a><a href="https://github.com/jaibhortake/OmniRAG">Code: OmniRAG</a></p></div>
-  </article>
-
-  <article>
-    <canvas data-v="radar" role="img" aria-label="A radar sweep picking up drones and tracing the flight path of the one you steer."></canvas>
-    <div><h3>Drone detection and security platform</h3>
-    <p>One dashboard for spotting and studying drones: real-time visual detection, radio signal capture and analysis, Wi-Fi network scanning and DJI flight log analysis. It shows flight paths, telemetry and battery health.</p>
-    <p class="tools">YOLO11, HackRF, DJI flight logs</p>
-    <p class="code"><a href="https://github.com/jaibhortake/VAPT-SOC">Code: detection</a><a href="https://github.com/jaibhortake/fyp-main">Code: flight logs</a></p></div>
-  </article>
-
-  <article>
-    <canvas data-v="rust" role="img" aria-label="The same function in C++ and Rust, with a divider you can drag between them."></canvas>
-    <div><h3>Rust Migrator</h3>
-    <p>A tool that moves C++ and Python code to Rust. Code parsing and custom library mappings guide the LLM translation. Sandboxed differential testing then checks automatically that the Rust version behaves like the original.</p>
-    <p class="tools">Code parsing, LLM translation, differential testing</p>
-    <p class="code"><a href="https://github.com/jaibhortake/Rust-Migration-Pipeline">Code: Rust Migrator</a></p></div>
-  </article>
-
-  <article>
-    <canvas data-v="eeg" role="img" aria-label="Four moving brain wave bands that change as you move between relaxed and focused."></canvas>
-    <div><h3>Smart EEG headset</h3>
-    <p>A wearable that monitors brain activity and analyses stress, focus and cognitive state in real time. Embedded signal processing feeds AI-driven interpretation and visualisation. The headset device is patented in India.</p>
-    <p class="tools">EEG sensing, embedded signal processing, AI interpretation</p>  <p class="code"><a href="#lab" data-tool="tab-signal">Try the signal viewer</a></p>
-    </div>
-  </article>
-  <h3 class="ph">More projects</h3>
-  <ul class="papers more">
-    <li><a href="https://github.com/jaibhortake/NLP-CVE-tool">ThreatLens</a><p>Maps a CVE to MITRE ATT&amp;CK techniques, shows the evidence and scores how urgently to patch it.</p></li>
-    <li><a href="https://github.com/jaibhortake/Docgraph">DocGraph</a><p>Checks each claim in a medical draft against the references it cites and shows the supporting passage.</p></li>
-    <li><a href="https://github.com/jaibhortake/drone_ids_dashboard">Drone intrusion detection</a><p>Watches live MAVLink traffic for cyber attacks on drones and sends alerts to a dashboard.</p></li>
-    <li><a href="https://github.com/jaibhortake/Pretrade-risk-gateway">FPGA pre-trade risk gateway</a><p>Checks every Nasdaq order in SystemVerilog hardware, designed for 10 GbE, and passes only safe ones.</p></li>
-    <li><a href="https://github.com/jaibhortake/Supplychain-forcasting">Supply chain forecasting</a><p>Predicts weekly sales, adjusts for events such as festivals and measures whether the adjustment helped.</p></li>
-    <li><a href="https://github.com/jaibhortake/Agentic-workflow">Agentic workflow</a><p>Makes an AI coding agent plan, build, review and verify its work, with checks and CI.</p></li>
-  </ul>
-</section>
-
-<section class="band" id="lab">
-  <h2>Live lab</h2>
-  <p class="lead">Three small tools to try with your own input. They run in your browser, so nothing you type leaves your device.</p>
-  <div class="tabs" role="tablist" aria-label="Lab tools">
-    <button type="button" role="tab" id="tab-code" aria-controls="lab-code" aria-selected="true">Code checker</button>
-    <button type="button" role="tab" id="tab-doc" aria-controls="lab-doc" aria-selected="false" tabindex="-1">Document search</button>
-    <button type="button" role="tab" id="tab-signal" aria-controls="lab-signal" aria-selected="false" tabindex="-1">Signal viewer</button>
-  </div>
-
-  <div class="tool" role="tabpanel" id="lab-code" aria-labelledby="tab-code">
-    <div>
-      <label class="lbl" for="src">Paste C code, or edit this example</label>
-      <div class="ed"><div id="gut" aria-hidden="true"></div><textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000"></textarea></div>
-      <p class="picks"><button type="button" data-sample="router">Router login</button><button type="button" data-sample="memory">Memory bug</button><button type="button" data-sample="safe">Safer code</button></p>
-    </div>
-    <div>
-      <p class="say" id="code-say" role="status"></p>
-      <ol class="res-list" id="finds"></ol>
-    </div>
-    <p class="note">A simple pattern check that can miss bugs or flag safe code. My firmware research goes further, using EMBA, Ghidra and GPT-4o.</p>
-  </div>
-
-  <div class="tool" role="tabpanel" id="lab-doc" aria-labelledby="tab-doc" hidden>
-    <div>
-      <label class="lbl" for="doc">Paste any text, or use this made-up pump manual</label>
-      <textarea id="doc" spellcheck="false" maxlength="40000"></textarea>
-    </div>
-    <div>
-      <label class="lbl" for="ques">Your question</label>
-      <input id="ques" type="text" value="When does the pump need service?" autocomplete="off" maxlength="200">
-      <p class="picks"><button type="button" data-ask>Why is there a grinding noise?</button><button type="button" data-ask>Which oil should I use?</button><button type="button" data-ask>What is the warranty?</button></p>
-      <p class="say" id="doc-say" role="status"></p>
-      <ol class="res-list" id="hits"></ol>
-    </div>
-    <p class="note">This demo ranks passages by matching words. OmniRAG also searches by meaning, and covers images, audio and video.</p>
-  </div>
-
-  <div class="tool" role="tabpanel" id="lab-signal" aria-labelledby="tab-signal" hidden>
-    <div>
-      <p class="lbl">Mix a brain signal</p>
-      <div class="sliders">
-        <label for="delta"><span>Delta <small>1 to 4 Hz</small></span><input id="delta" type="range" min="0" max="100" value="20"><output id="delta-v" for="delta">20</output></label>
-        <label for="theta"><span>Theta <small>4 to 8 Hz</small></span><input id="theta" type="range" min="0" max="100" value="25"><output id="theta-v" for="theta">25</output></label>
-        <label for="alpha"><span>Alpha <small>8 to 13 Hz</small></span><input id="alpha" type="range" min="0" max="100" value="85"><output id="alpha-v" for="alpha">85</output></label>
-        <label for="beta"><span>Beta <small>13 to 30 Hz</small></span><input id="beta" type="range" min="0" max="100" value="15"><output id="beta-v" for="beta">15</output></label>
-        <label for="noise"><span>Noise <small>hiss and mains hum</small></span><input id="noise" type="range" min="0" max="100" value="20"><output id="noise-v" for="noise">20</output></label>
-      </div>
-      <p class="picks"><button type="button" data-mood="relaxed">Relaxed</button><button type="button" data-mood="focused">Focused</button><button type="button" data-mood="drowsy">Drowsy</button></p>
-    </div>
-    <div>
-      <p class="say" id="sig-say" role="status"></p>
-      <canvas id="sig" data-lab role="img" aria-label="Four seconds of the mixed signal, then the delta, theta, alpha and beta waves separated from it."></canvas>
-    </div>
-    <p class="note">The signal is generated, not recorded from a person. A Fourier transform separates the bands and removes the mains hum.</p>
-  </div>
-</section>
-
-<section class="band coral" id="research">
-  <h2>Research and recognition</h2>
-  <div class="res">
-    <div class="cve">
-      <h3>CVE-2025-6982</h3>
-      <p>Discovered and disclosed, acknowledged by CMU CERT/CC</p>
-      <p class="links"><a href="https://kb.cert.org/vuls/id/554637">CERT/CC note</a><a href="https://www.cve.org/CVERecord?id=CVE-2025-6982">CVE record</a><a href="https://cyberinsider.com/tp-link-archer-c50-routers-expose-config-files-via-hardcoded-des-key/">CyberInsider article</a></p>
-    </div>
-    <ul>
-      <li><b>Indian Government Patent No. 464480-001</b><span>Brain Monitoring Headset Device</span></li>
-      <li><b>Best Research Paper Award</b><span>National level, deep learning</span></li>
-      <li><b>Best Track Paper Award</b><span>ICNGAI 2025, Springer Conference</span></li>
-      <li><b><a href="https://www.ieomsociety.org/documents/awards-2023india.pdf">Third Place, Undergraduate Research Competition</a></b><span>IEOM India 2023</span></li>
-      <li><b>Best Student Award, VJTI</b><span>Academic and extracurricular excellence</span></li>
-      <li><b>4 peer-reviewed research papers</b></li>
-    </ul>
-  </div>
-  <h3 class="ph">Research papers</h3>
-  <ul class="papers two">
-    <li><a href="https://ieeexplore.ieee.org/document/11723716/">COA based Optimization and Deep Learning Approach For Intrusion Detection in IIoT Environments</a><p>IEEE, ICCMRAI 2026</p></li>
-    <li><a href="https://link.springer.com/chapter/10.1007/978-3-031-90723-4_27">Cyber-Physical Intrusion Detection System for UAVs</a><p>Springer, Demystifying AI and ML for Cyber–Threat Intelligence, 2025</p></li>
-    <li><a href="https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9781003539629-10/enhancing-precision-agriculture-plant-disease-detection-using-deep-learning-jai-bhortake-sanjeev-hotha-suraj-sawant-amit-joshi-sunil-bhirud">Enhancing Precision Agriculture by Plant Disease Detection Using Deep Learning</a><p>Taylor &amp; Francis, Smart IoT for Sustainable Development, 2025</p></li>
-    <li><a href="https://www.preprints.org/manuscript/202510.0166">Automated IoT Firmware Vulnerability Detection Using Large Language Models</a><p>Preprints.org, 2025</p></li>
-  </ul>
-  <p class="links all"><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="https://sciprofiles.com/profile/4741532">SciProfiles</a></p>
-</section>
-
-<section class="band" id="background">
-  <h2>Background</h2>
-  <div class="bg">
-    <div>
-      <h3>Education</h3>
-      <dl>
-        <dt>B.Tech, Electronics and Telecommunication Engineering</dt><dd>Veermata Jijabai Technological Institute (VJTI), Mumbai<br>Nov 2022 to Jun 2026</dd>
-        <dt>Higher Secondary Certificate</dt><dd>M.M. Junior College, Pune, 2022</dd>
-        <dt>Secondary School Certificate</dt><dd>Kendriya Vidyalaya Ganeshkhind, Pune, 2020</dd>
-      </dl>
-      <h3>Languages</h3>
-      <dl>
-        <dt>Marathi</dt><dd>Native</dd>
-        <dt>English and Hindi</dt><dd>Full working proficiency</dd>
-        <dt>French and Sanskrit</dt><dd>Basic</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>Skills</h3>
-      <dl>
-        <dt>AI and data</dt><dd>Generative AI, machine learning, deep learning, data analysis</dd>
-        <dt>Languages</dt><dd>Python, C++, SQL</dd>
-        <dt>Security and networks</dt><dd>Cybersecurity, computer networks</dd>
-        <dt>Systems</dt><dd>Docker, AWS, Git, system design, DBMS, data structures and algorithms</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>Certifications</h3>
-      <ul class="certs">
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/G7ANCXBYDRH8">Machine Learning – Stanford University</a></li>
-        <li>Oracle Cloud Infrastructure Architect Professional – Oracle</li>
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/UZNE7QR2EZ3H">Data Structures and Algorithms – University of California, San Diego</a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/professional-cert/JXZZVCHDDLYS">Cybersecurity Professional Certification – Google</a></li>
-        <li>AI Applications – NVIDIA</li>
-        <li><a href="https://www.skills.google/public_profiles/72a3a86e-03a2-4c98-b9a5-6f9a5fb7bee5/badges/5829638">Generative AI and Large Language Models – Google Skill Badge</a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/AGJBRPRN8VLS">Aerial Robotics – University of Pennsylvania</a></li>
-        <li><a href="https://graphacademy.neo4j.com/c/3aefc805-0a3d-420e-ac72-d159ebbaf4cf">Neo4j Certified Professional – Neo4j</a></li>
-        <li>Entrepreneurship Program – IIT Bombay</li>
-      </ul>
-      <p class="links credly"><a href="https://www.credly.com/users/jai-bhortake">All badges on Credly</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band deep" id="volunteering">
-  <h2>Volunteering and Leadership</h2>
-  <ul class="papers two more">
-    <li><h3>Head of Sponsorship</h3><p>IEEE VJTI</p><p>Jan 2025 to Jul 2025, Science and Technology</p></li>
-    <li><h3>Execution Head</h3><p>Technovanza, VJTI</p><p>Dec 2022 to Dec 2023, Science and Technology</p></li>
-    <li><h3>brAIn team</h3><p>Community Of Coders, VJTI</p><p>Science and Technology</p></li>
-    <li><h3>Community Sports Tournament Volunteer</h3><p>The Elite Empire Sports Organization</p><p>May 2017 to Jun 2019, Social Services</p></li>
-  </ul>
-</section>
 </main>
 
-<footer class="band" id="contact">
-  <h2>Contact</h2>
-  <p class="mail"><a href="mailto:jairupeshbhortake@gmail.com">jairupeshbhortake<wbr>@gmail.com</a></p>
-  <p class="acts"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="#top">Back to top</a></p>
-  <p class="credit"><span>© <span id="year">2027</span> Jai Bhortake. All rights reserved.</span></p>
+<footer class="foot">
+  <span>© <span id="year">2027</span> Jai Bhortake. All rights reserved.</span>
+  <a href="#top">Back to top</a>
 </footer>
-<dialog id="term" aria-label="Find anything on this page">
+<dialog id="term" aria-label="Find anything on this site">
   <div class="top"><span>jai@portfolio: ~</span><button id="shut" type="button">Close</button></div>
-  <label class="ask"><span aria-hidden="true">$ find</span><input id="q" type="text" placeholder="drone, python, neo4j, awards" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find on this page" aria-controls="out"></label>
+  <label class="ask"><span aria-hidden="true">$ find</span><input id="q" type="text" placeholder="drone, python, neo4j, awards" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find on this site" aria-controls="out"></label>
   <p id="say" role="status"></p>
   <ul id="out"></ul>
   <p class="keys">Try <button type="button">projects</button><button type="button">papers</button><button type="button">awards</button><button type="button">skills</button><button type="button">certifications</button><button type="button">volunteering</button><button type="button">contact</button><button type="button">help</button></p>
 </dialog>
-<script src="script.js"></script>
-<script src="lab.js"></script>
-<script src="terminal.js"></script>
+<script src="/script.js"></script>
+<script src="/terminal.js"></script>
 </body>
 </html>

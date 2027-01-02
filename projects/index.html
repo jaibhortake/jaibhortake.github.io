@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Jai Bhortake</title>
+<meta name="description" content="Projects by Jai Bhortake in AI, security and embedded systems, with what each one does and how it works.">
+<meta property="og:title" content="Projects | Jai Bhortake">
+<meta property="og:description" content="Projects by Jai Bhortake in AI, security and embedded systems, with what each one does and how it works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaibhortake.github.io/projects/">
+<meta property="og:image" content="https://jaibhortake.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jaibhortake.github.io/projects/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M5 11h9M18 11h9M9 11v4h14v-4' stroke='%23f5f5f7' stroke-width='2.4' fill='none'/%3E%3Crect x='11' y='13' width='10' height='6' rx='3' fill='%23f5f5f7'/%3E%3Cpath d='M16 19l7 10H9z' fill='%23ff7350'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>
+// Pick light (6 am to 6 pm, visitor's local time) or dark before the page is drawn
+{let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <a class="me" href="/">Jai Bhortake</a>
+  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/" aria-current="page">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
+  <div class="ctl">
+    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="mode" type="button" aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button id="motion" type="button" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<header class="title"><h1>Projects</h1><p>What I have built in AI, security and embedded systems. Open any project for how it works.</p></header>
+<article class="project card" id="firmware" data-rise>
+  <canvas data-v="firmware" role="img" aria-label="Rows of firmware bytes. A scanning band reveals three weaknesses: buffer overflow, use-after-free and command injection."></canvas>
+  <div class="sum"><h2>Firmware vulnerability detection with LLMs</h2>
+    <p>A pipeline that finds weaknesses in the software inside routers and other IoT devices, names each one and suggests a fix. It needs only the firmware file, not the source code.</p>
+    <p class="big"><b>0.98</b> F1-score</p>
+    <p class="tools">EMBA, Ghidra, GPT-4o</p>
+    <p class="links"><a href="/lab/#tab-code">Try the code checker</a><a href="https://www.preprints.org/manuscript/202510.0166">Read the paper</a></p>
+  </div>
+  <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>Device makers rarely publish their source code, so checking firmware usually means slow manual reverse engineering. This pipeline does the first pass automatically and writes a report that a security analyst can review.</p></div><div><h3>How it works</h3><ol><li>EMBA unpacks the firmware and picks out the program files worth checking.</li><li>Ghidra turns those programs back into readable, C-like code.</li><li>A GPT-4o agent reads that code, guided by the OWASP IoT Security Testing Guide.</li><li>Each finding gets a CWE class, an explanation and a suggested fix.</li></ol></div><div><h3>Results</h3><ul><li>F1-score of 0.98 in my validation.</li><li>Tested on Damn Vulnerable Router Firmware (DVRF), a purpose-built vulnerable program and programs with known CVEs.</li><li>Identified buffer overflows, use-after-free and command injection.</li></ul></div></div></details>
+</article>
+<article class="project card" id="omnirag" data-rise>
+  <canvas data-v="rag" role="img" aria-label="A question connected to four sources: a PDF page, an image, an audio timestamp and a video timestamp. One source is highlighted as the citation."></canvas>
+  <div class="sum"><h2>Multimodal RAG system</h2>
+    <p>OmniRAG is a search assistant that answers questions from your own PDFs, images, audio and video, and cites the exact page or second. It runs entirely offline.</p>
+    <p class="tools">FastAPI, React, Qdrant, Ollama, Whisper, CLIP</p>
+    <p class="links"><a href="/lab/#tab-doc">Try document search</a><a href="https://github.com/jaibhortake/OmniRAG">Code: OmniRAG</a></p>
+  </div>
+  <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>Ask in plain English and get an answer in which every claim links to its source. Click a citation to open the PDF page, or play the recording from that second. You can also search with a photo, or find an image by describing it. If the answer is not in your files, it says so.</p></div><div><h3>How it works</h3><ol><li>PDFs, images, speech and video scenes are turned into text and embeddings. Scanned pages go through OCR.</li><li>A router chooses how to search: by meaning, by exact words, by image, or a mix.</li><li>Results are merged and reranked. If the evidence is weak, it rewrites the question and searches again.</li><li>A local language model writes the answer, and citations to sources that do not exist are removed.</li></ol></div><div><h3>Good to know</h3><ul><li>Runs on a laptop with a 4 GB graphics card.</li><li>Every retrieval technique can be switched off, and an evaluation page shows what each one adds.</li><li>Also has voice input, saved chats and a knowledge graph across all files.</li></ul></div></div></details>
+</article>
+<article class="project card" id="drones" data-rise>
+  <canvas data-v="radar" role="img" aria-label="A radar sweep picking up drones and tracing the flight path of the one you steer."></canvas>
+  <div class="sum"><h2>Drone detection and security platform</h2>
+    <p>Two connected tools: DroneSec spots drones using a camera, radio signals and Wi-Fi, and DroneVault studies what a drone did from its flight log.</p>
+    <p class="tools">YOLO11, HackRF, Flask, FastAPI, React, Vue</p>
+    <p class="links"><a href="https://github.com/jaibhortake/VAPT-SOC">Code: detection</a><a href="https://github.com/jaibhortake/fyp-main">Code: flight logs</a></p>
+  </div>
+  <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>One sensor alone is easy to fool: a camera can miss a small drone, and a radio signal may be something else. DroneSec combines three kinds of evidence into one threat verdict on a live dashboard. DroneVault then turns DJI and Litchi flight logs into maps and charts.</p></div><div><h3>How it works</h3><ol><li>A YOLO model looks for drones in the live camera feed.</li><li>A HackRF radio captures signals, and spectrum analysis flags peaks that could come from a drone.</li><li>Nearby Wi-Fi networks are scored by name, maker and signal strength as known, suspected or unknown drones.</li><li>A fusion step weighs all three into one confidence score.</li></ol></div><div><h3>Flight log analysis</h3><ul><li>Replays the flight path on a map.</li><li>Charts altitude, speed, battery and radio signal.</li><li>Tracks battery health across charge cycles.</li><li>Flags high altitude, low battery and weak signal.</li></ul></div></div></details>
+</article>
+<article class="project card" id="rust-migrator" data-rise>
+  <canvas data-v="rust" role="img" aria-label="The same function in C++ and Rust, with a divider you can drag between them."></canvas>
+  <div class="sum"><h2>Rust Migrator</h2>
+    <p>A tool that turns C++ and Python programs into Rust, then checks whether the Rust really behaves like the original.</p>
+    <p class="big"><b>79%</b> of programs fully correct</p>
+    <p class="tools">Code parsing, LLM translation, Docker, differential testing</p>
+    <p class="links"><a href="https://github.com/jaibhortake/Rust-Migration-Pipeline">Code: Rust Migrator</a></p>
+  </div>
+  <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>An AI model can produce something that looks like Rust in seconds. The hard part is knowing whether it is right. Here the original program is the judge: both versions run on the same inputs, and their output, files and exit status are compared.</p></div><div><h3>How it works</h3><ol><li>A parser maps the structure, the dependencies and about 40 known differences between the languages.</li><li>The original program runs in a sandbox to record the expected results.</li><li>An LLM translates the code, and compiler errors go back to it until it builds.</li><li>The Rust runs on the same tests. Failures are shrunk to the smallest case and repaired.</li><li>Small bugs are planted on purpose to measure how good the tests are.</li></ol></div><div><h3>Results</h3><ul><li>22 of 28 open-source programs fully correct on tests the tool never saw.</li><li>Asking the same AI model directly got 37% of runs right, against 79% here.</li><li>The price is time: about 7 minutes per program instead of 35 seconds.</li><li>The report lists what was not verified, so a person can review it.</li></ul></div></div></details>
+</article>
+<article class="project card" id="eeg" data-rise>
+  <canvas data-v="eeg" role="img" aria-label="Four moving brain wave bands that change as you move between relaxed and focused."></canvas>
+  <div class="sum"><h2>Smart EEG headset</h2>
+    <p>A wearable that monitors brain activity and analyses stress, focus and cognitive state in real time. The headset device is patented in India.</p>
+    <p class="tools">EEG sensing, embedded signal processing, AI interpretation</p>
+    <p class="links"><a href="/lab/#tab-signal">Try the signal viewer</a></p>
+  </div>
+  <details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h3>What it does</h3><p>The headset picks up the small electrical signals the brain produces and turns them into something a person can read: how stressed, focused or relaxed they are at that moment.</p></div><div><h3>How it works</h3><ol><li>EEG sensors in the headset pick up brain activity.</li><li>Embedded signal processing prepares the signal on the device.</li><li>AI models interpret it as stress, focus and cognitive state.</li><li>The result is shown live.</li></ol></div><div><h3>Recognition</h3><ul><li>Indian Government Patent No. 464480-001, Brain Monitoring Headset Device.</li></ul></div></div></details>
+</article>
+<h2 class="sub">More projects</h2>
+<ul class="grid2">
+  <li class="project card" id="threatlens" data-rise><h3>ThreatLens</h3><p>Look up a CVE and see what an attacker could do with it, and how urgently to patch it.</p><p class="tools">FastAPI, React, sentence embeddings, MITRE ATT&amp;CK</p><p class="links"><a href="https://github.com/jaibhortake/NLP-CVE-tool">Code: ThreatLens</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Maps a vulnerability to MITRE ATT&amp;CK techniques and highlights the words in the CVE that support each match. Give it several CVEs and it sketches how an attacker could chain them.</p></div><div><h4>How it works</h4><ol><li>Fetches the CVE, its chance of exploitation (EPSS) and whether it is already being exploited (CISA KEV).</li><li>An LLM rewrites the description as attacker behaviour.</li><li>Embeddings shortlist the closest techniques, and the LLM picks those it can back with a real quote.</li><li>A 0 to 100 patch priority is shown with every point explained.</li></ol></div></div></details></li>
+  <li class="project card" id="docgraph" data-rise><h3>DocGraph</h3><p>Checks each claim in a medical draft against the references it cites.</p><p class="tools">GraphRAG, Neo4j, FastAPI, React</p><p class="links"><a href="https://github.com/jaibhortake/Docgraph">Code: DocGraph</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Gives each claim a verdict, such as supported, partly supported, contradicted or not found, and opens the reference page with the exact passage highlighted. It also suggests safer wording.</p></div><div><h4>How it works</h4><ol><li>Splits the draft into claims and matches every citation to an uploaded paper.</li><li>Compares each claim with its reference and names the problem, such as a different number, population or comparator.</li><li>Checks claims against the approved drug label.</li><li>Builds a knowledge graph of the references that you can explore and chat with.</li></ol></div></div></details></li>
+  <li class="project card" id="drone-ids" data-rise><h3>Drone intrusion detection</h3><p>Watches live MAVLink traffic for cyber attacks on drones and alerts a dashboard.</p><p class="tools">Python, Flask, WebSockets, MAVLink</p><p class="links"><a href="https://github.com/jaibhortake/drone_ids_dashboard">Code: Drone intrusion detection</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Detects unauthorised ground stations, injected commands, command floods, GPS spoofing, unexpected mode changes and lost links.</p></div><div><h4>How it works</h4><ol><li>Listens to the drone over UDP, TCP or serial.</li><li>Runs every message through a set of detectors with adjustable limits.</li><li>Stores alerts and sends them to the browser at once.</li><li>A built-in simulator launches each attack, so it can be tried without a drone.</li></ol></div></div></details></li>
+  <li class="project card" id="risk-gateway" data-rise><h3>FPGA pre-trade risk gateway</h3><p>Checks every Nasdaq order in hardware and passes only the safe ones.</p><p class="tools">SystemVerilog, cocotb, Verilator, SymbiYosys</p><p class="links"><a href="https://github.com/jaibhortake/Pretrade-risk-gateway">Code: FPGA pre-trade risk gateway</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Sits between a trading strategy and the exchange. It checks price, quantity, position limits, message rate and a kill switch, and answers a refused order with the reason.</p></div><div><h4>How it works</h4><ol><li>Ends the strategy’s network connection in hardware, designed for 10 GbE.</li><li>Makes each risk decision in a fixed 7 clock cycles.</li><li>Forwards safe orders over its own connection to the exchange.</li></ol></div><div><h4>Status</h4><ul><li>10 million random messages matched a Python reference model with no mismatches.</li><li>Tested in simulation and synthesis. It has not run on a physical board yet.</li></ul></div></div></details></li>
+  <li class="project card" id="forecasting" data-rise><h3>Supply chain forecasting</h3><p>Predicts weekly sales, adjusts for real events and measures whether each adjustment helped.</p><p class="tools">FastAPI, React, TypeScript, Ollama</p><p class="links"><a href="https://github.com/jaibhortake/Supplychain-forcasting">Code: Supply chain forecasting</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>Gives planners a likely sales range and a recommended stock level for each product and region. It began as a proof of concept during my internship at Elasticrun.</p></div><div><h4>How it works</h4><ol><li>A seasonal model learns normal demand from past sales.</li><li>Promotions, stockouts and Indian festivals such as Diwali adjust the forecast, with the reason shown.</li><li>It replays the last 52 weeks to show whether each step made the forecast better or worse.</li><li>Planners can test what-if cases and override a week, with a reason kept in an audit log.</li></ol></div></div></details></li>
+  <li class="project card" id="agentic-workflow" data-rise><h3>Agentic workflow</h3><p>Makes an AI coding agent plan, build, review and verify its work like a careful team.</p><p class="tools">Python, Claude Code, Cursor, Codex, Gemini</p><p class="links"><a href="https://github.com/jaibhortake/Agentic-workflow">Code: Agentic workflow</a></p><details><summary><span class="more-t">Show details</span><span class="less-t">Hide details</span></summary><div class="body"><div><h4>What it does</h4><p>One command adds the workflow to a new or existing project. You decide what to build, that decision is written down, and the finished work is checked against it.</p></div><div><h4>How it works</h4><ol><li>Sizes the task, so small changes skip the ceremony.</li><li>Writes a plan that you approve before any code changes.</li><li>Builds in phases with tests first, and stops if the plan has a gap.</li><li>Reviews until nothing is left to fix, then verifies with a fresh test run.</li></ol></div></div></details></li>
+</ul>
+<p class="next"><a href="/lab/">Next: Live lab</a></p>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2027</span> Jai Bhortake. All rights reserved.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<dialog id="term" aria-label="Find anything on this site">
+  <div class="top"><span>jai@portfolio: ~</span><button id="shut" type="button">Close</button></div>
+  <label class="ask"><span aria-hidden="true">$ find</span><input id="q" type="text" placeholder="drone, python, neo4j, awards" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find on this site" aria-controls="out"></label>
+  <p id="say" role="status"></p>
+  <ul id="out"></ul>
+  <p class="keys">Try <button type="button">projects</button><button type="button">papers</button><button type="button">awards</button><button type="button">skills</button><button type="button">certifications</button><button type="button">volunteering</button><button type="button">contact</button><button type="button">help</button></p>
+</dialog>
+<script src="/script.js"></script>
+<script src="/terminal.js"></script>
+</body>
+</html>

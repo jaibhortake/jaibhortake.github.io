@@ -14,7 +14,8 @@ tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>choose(t));t.addEventListener('focus',()=>choose(t));
   t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();tabs[(i+d+tabs.length)%tabs.length].focus();}});
 });
-document.querySelectorAll('a[data-tool]').forEach(a=>a.addEventListener('click',()=>choose($(a.dataset.tool))));
+// A link such as /lab/#tab-doc opens that tool
+const wanted=()=>{const t=tabs.find(t=>'#'+t.id===location.hash);if(t)choose(t);};addEventListener('hashchange',wanted);
 
 // ---- 1. Code checker
 const samples={
@@ -251,13 +252,14 @@ function signal(){
   const peak=Math.max(1.2,...mix.map(Math.abs));
   rows.forEach(([name,a,p],r)=>{
     const y=r?tall+h*(r-.5):tall/2,hot=r-1===top&&sum>1e-4,room=(r?h:tall)*.42;
-    if(r===1){c.strokeStyle='#2b5a5e';c.lineWidth=1;c.beginPath();c.moveTo(0,tall);c.lineTo(W,tall);c.stroke();}
-    line(y,a,room/(r?Math.max(1.45,...a.map(Math.abs)):peak),r?(hot?'#ff7350':'#a9c4bf'):'#eaf3ea',hot?2.2:1.5);
-    c.font=`${hot?700:500} 14px Archivo,Arial,sans-serif`;c.textBaseline='middle';c.fillStyle=hot?'#ff7350':r?'#a9c4bf':'#eaf3ea';
+    if(r===1){c.strokeStyle='#424245';c.lineWidth=1;c.beginPath();c.moveTo(0,tall);c.lineTo(W,tall);c.stroke();}
+    line(y,a,room/(r?Math.max(1.45,...a.map(Math.abs)):peak),r?(hot?'#ff7350':'#a1a1a6'):'#f5f5f7',hot?2.2:1.5);
+    c.font=`${hot?700:500} 14px Inter,Arial,sans-serif`;c.textBaseline='middle';c.fillStyle=hot?'#ff7350':r?'#a1a1a6':'#f5f5f7';
     c.textAlign='left';c.fillText(name,12,y);if(p!=null){c.textAlign='right';c.fillText(p+'%',W-12,y);}
   });
 }
 ids.forEach(k=>$(k).addEventListener('input',signal));
 document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{moods[b.dataset.mood].forEach((v,i)=>{$(ids[i]).value=v;});signal();}));
 new ResizeObserver(()=>{if(cv.clientWidth)signal();}).observe(cv);
+wanted();
 }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live lab | Jai Bhortake</title>
+<meta name="description" content="Three small browser tools by Jai Bhortake: a C code checker, document search and a brain signal viewer.">
+<meta property="og:title" content="Live lab | Jai Bhortake">
+<meta property="og:description" content="Three small browser tools by Jai Bhortake: a C code checker, document search and a brain signal viewer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaibhortake.github.io/lab/">
+<meta property="og:image" content="https://jaibhortake.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jaibhortake.github.io/lab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M5 11h9M18 11h9M9 11v4h14v-4' stroke='%23f5f5f7' stroke-width='2.4' fill='none'/%3E%3Crect x='11' y='13' width='10' height='6' rx='3' fill='%23f5f5f7'/%3E%3Cpath d='M16 19l7 10H9z' fill='%23ff7350'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>
+// Pick light (6 am to 6 pm, visitor's local time) or dark before the page is drawn
+{let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <a class="me" href="/">Jai Bhortake</a>
+  <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/lab/" aria-current="page">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
+  <div class="ctl">
+    <button id="find" type="button" aria-haspopup="dialog" aria-label="Find" title="Find (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="mode" type="button" aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button id="motion" type="button" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<header class="title"><h1>Live lab</h1><p>Three small tools to try with your own input. They run in your browser, so nothing you type leaves your device.</p></header>
+<section id="lab" aria-label="Tools">
+  <div class="tabs" role="tablist" aria-label="Lab tools">
+    <button type="button" role="tab" id="tab-code" aria-controls="lab-code" aria-selected="true">Code checker</button>
+    <button type="button" role="tab" id="tab-doc" aria-controls="lab-doc" aria-selected="false" tabindex="-1">Document search</button>
+    <button type="button" role="tab" id="tab-signal" aria-controls="lab-signal" aria-selected="false" tabindex="-1">Signal viewer</button>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-code" aria-labelledby="tab-code">
+    <div>
+      <label class="lbl" for="src">Paste C code, or edit this example</label>
+      <div class="ed"><div id="gut" aria-hidden="true"></div><textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000"></textarea></div>
+      <p class="picks"><button type="button" data-sample="router">Router login</button><button type="button" data-sample="memory">Memory bug</button><button type="button" data-sample="safe">Safer code</button></p>
+    </div>
+    <div>
+      <p class="say" id="code-say" role="status"></p>
+      <ol class="res-list" id="finds"></ol>
+    </div>
+    <p class="note">A simple pattern check that can miss bugs or flag safe code. My firmware research goes further, using EMBA, Ghidra and GPT-4o.</p>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-doc" aria-labelledby="tab-doc" hidden>
+    <div>
+      <label class="lbl" for="doc">Paste any text, or use this made-up pump manual</label>
+      <textarea id="doc" spellcheck="false" maxlength="40000"></textarea>
+    </div>
+    <div>
+      <label class="lbl" for="ques">Your question</label>
+      <input id="ques" type="text" value="When does the pump need service?" autocomplete="off" maxlength="200">
+      <p class="picks"><button type="button" data-ask>Why is there a grinding noise?</button><button type="button" data-ask>Which oil should I use?</button><button type="button" data-ask>What is the warranty?</button></p>
+      <p class="say" id="doc-say" role="status"></p>
+      <ol class="res-list" id="hits"></ol>
+    </div>
+    <p class="note">This demo ranks passages by matching words. OmniRAG also searches by meaning, and covers images, audio and video.</p>
+  </div>
+
+  <div class="tool" role="tabpanel" id="lab-signal" aria-labelledby="tab-signal" hidden>
+    <div>
+      <p class="lbl">Mix a brain signal</p>
+      <div class="sliders">
+        <label for="delta"><span>Delta <small>1 to 4 Hz</small></span><input id="delta" type="range" min="0" max="100" value="20"><output id="delta-v" for="delta">20</output></label>
+        <label for="theta"><span>Theta <small>4 to 8 Hz</small></span><input id="theta" type="range" min="0" max="100" value="25"><output id="theta-v" for="theta">25</output></label>
+        <label for="alpha"><span>Alpha <small>8 to 13 Hz</small></span><input id="alpha" type="range" min="0" max="100" value="85"><output id="alpha-v" for="alpha">85</output></label>
+        <label for="beta"><span>Beta <small>13 to 30 Hz</small></span><input id="beta" type="range" min="0" max="100" value="15"><output id="beta-v" for="beta">15</output></label>
+        <label for="noise"><span>Noise <small>hiss and mains hum</small></span><input id="noise" type="range" min="0" max="100" value="20"><output id="noise-v" for="noise">20</output></label>
+      </div>
+      <p class="picks"><button type="button" data-mood="relaxed">Relaxed</button><button type="button" data-mood="focused">Focused</button><button type="button" data-mood="drowsy">Drowsy</button></p>
+    </div>
+    <div>
+      <p class="say" id="sig-say" role="status"></p>
+      <canvas id="sig" data-lab role="img" aria-label="Four seconds of the mixed signal, then the delta, theta, alpha and beta waves separated from it."></canvas>
+    </div>
+    <p class="note">The signal is generated, not recorded from a person. A Fourier transform separates the bands and removes the mains hum.</p>
+  </div>
+</section>
+<p class="next"><a href="/research/">Next: Research</a></p>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2027</span> Jai Bhortake. All rights reserved.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<dialog id="term" aria-label="Find anything on this site">
+  <div class="top"><span>jai@portfolio: ~</span><button id="shut" type="button">Close</button></div>
+  <label class="ask"><span aria-hidden="true">$ find</span><input id="q" type="text" placeholder="drone, python, neo4j, awards" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find on this site" aria-controls="out"></label>
+  <p id="say" role="status"></p>
+  <ul id="out"></ul>
+  <p class="keys">Try <button type="button">projects</button><button type="button">papers</button><button type="button">awards</button><button type="button">skills</button><button type="button">certifications</button><button type="button">volunteering</button><button type="button">contact</button><button type="button">help</button></p>
+</dialog>
+<script src="/script.js"></script>
+<script src="/lab.js"></script>
+<script src="/terminal.js"></script>
+</body>
+</html>
