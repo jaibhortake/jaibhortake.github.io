@@ -96,6 +96,12 @@ body:not(.home) main{padding:clamp(48px,8vw,104px) var(--g) clamp(64px,8vw,112px
 .topics button{position:relative;min-height:46px;padding:0;border:0;background:none;color:var(--soft);font-size:clamp(16px,2vw,26px);font-weight:620;letter-spacing:-.025em;cursor:pointer;transition:color .4s}
 .topics button:hover,.topics [aria-pressed=true]{color:var(--ink)}
 .topics button::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:1px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+[data-mode=light] .topics button::after{background:var(--c,var(--accent))}
+[data-mode=light] .topics :nth-child(1){--c:linear-gradient(90deg,#5b2be0,#f0308f)}
+[data-mode=light] .topics :nth-child(2){--c:linear-gradient(90deg,#0050e6,#00a8d8)}
+[data-mode=light] .topics :nth-child(3){--c:linear-gradient(90deg,#e8352b,#ff9500)}
+[data-mode=light] .topics :nth-child(4){--c:linear-gradient(90deg,#00875a,#00a7b5)}
+[data-mode=light] .topics :nth-child(5){--c:linear-gradient(90deg,#3a35e0,#0a95ff)}
 .topics [aria-pressed=true]::after{transform:scaleX(var(--p,1))}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:var(--coral);color:#2a0b03;font-weight:600;transition:background .2s,transform .3s var(--ease)}

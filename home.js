@@ -5,6 +5,9 @@ const tabs=[...document.querySelectorAll('.topics button')];
 const STAY=7,BUILD=2.6,R=Math.random,T=Math.PI*2; // seconds each shape stays, and seconds it takes to build
 const VIEW=[[1.25,.1],[-.35,.12],[.5,.32],[.6,.72],[-.55,.2]]; // turn and tilt that suit each shape
 const FIT=[1,.84,1,.8,.88];                             // size of each shape, so it clears the text
+// Light mode colours for each shape: bottom left, top right, and the current that flows through it
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const COLOR=[['#5b2be0','#f0308f','#ff7a00'],['#0050e6','#00a8d8','#ff2d6f'],['#e8352b','#ff9500','#6a35ff'],['#00875a','#00a7b5','#ff6a00'],['#3a35e0','#0a95ff','#ff3d8b']].map(c=>c.map(rgb));
 let cur=0,left=STAY,from=5,to=0,g=0,fit=1;           // from, to: shapes (5 is loose points). g: how far the change is
 
 // The words follow the shapes. A click jumps to a shape, and the cycle goes on from there.
@@ -96,24 +99,25 @@ const gl=cv.getContext('webgl',{antialias:true,alpha:true});
 let W=0,H=0,D=1,ox=0,oy=0,sc=.5,yaw=VIEW[0][0],tilt=VIEW[0][1],time=0,prev=0,u={},px=0,py=0,ready=false,seen=true;
 const N=innerWidth<760?17000:30000;
 function start(){
-  const VS=`attribute vec3 a,b,d,e;attribute vec4 s,f,i;attribute float r;uniform float t,as,px,sc,from,to,g,dark;uniform vec2 rot,off;varying float z,h,glow;
+  const VS=`attribute vec3 a,b,d,e;attribute vec4 s,f,i;attribute float r;uniform float t,as,px,sc,from,to,g,dark;uniform vec2 rot,off;uniform vec3 a1,a2,b1,b2;varying float z,h,glow,pulsed;varying vec3 tint;
+float ramp(vec3 p){return smoothstep(-.75,.75,p.x*.45+p.y*.7+p.z*.45);}
 vec3 loose(){return 1.5*vec3(sin(r*91.+t*.3),.8*sin(r*57.+t*.4),cos(r*133.+t*.3));}
 vec3 at(float n){if(n<.5)return a;if(n<1.5)return b;if(n<2.5){if(s.w>.5){float q=d.x+t*9.*d.z;return vec3(s.x+cos(q)*s.z,d.y,s.y+sin(q)*s.z);}return d;}if(n<3.5)return e;if(n<4.5)return i.xyz;return loose();}
 void main(){vec3 p0=at(from),p1=at(to);
 // The new shape is built from the bottom up, behind a bright edge
 float order=.72*clamp((p1.y+1.)*.5,0.,1.)+.28*r,k0=clamp((g*1.45-order)/.45,0.,1.),m=k0*k0*(3.-2.*k0),mid=sin(m*3.14159);
-vec3 p=mix(p0,p1,m);float turn=mid*(1.1+r);p.xz=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*p.xz*(1.+mid*.55);p.y+=mid*.25*sin(r*43.);
+vec3 p=mix(p0,p1,m);tint=mix(mix(a1,a2,ramp(p0)),mix(b1,b2,ramp(p1)),m);float turn=mid*(1.1+r);p.xz=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*p.xz*(1.+mid*.55);p.y+=mid*.25*sin(r*43.);
 p+=.004*vec3(sin(t*2.+r*40.),cos(t*1.7+r*70.),0.);
 // Current: short bright pulses that run along the paths of the shape
 bool chip=to>2.5&&to<3.5;float c=to<.5?f.x:to<1.5?f.y:to<2.5?f.z:to<3.5?f.w:i.w,speed=to<1.5?(to<.5?.34:.2):.5,w=fract(c-t*speed*(chip?-1.:1.));if(chip)w=1.-w;
 float pulse=c<-5.?0.:smoothstep(.2,0.,w)*step(.001,w);if(to>.5&&to<1.5)pulse=c<-5.?0.:smoothstep(.07,0.,abs(w-.5));
-glow=max(pulse*smoothstep(.92,1.,m),mid*.9);
+pulsed=pulse*smoothstep(.92,1.,m);glow=max(pulsed,mid*.9);
 float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
 p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
 z=p.z;h=r;float k=3.4/(3.4-p.z);gl_Position=vec4((p.x*k*sc)/as+off.x,p.y*k*sc+off.y,0.,1.);gl_PointSize=px*k*((r>.97?1.9:1.15)+glow*(1.+1.6*step(.9,r)));}`;
-  const FS=`precision mediump float;varying float z,h,glow;uniform vec3 near,far,hot,core;uniform float dark;
-void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float l=smoothstep(-.7,.75,z);vec3 k=mix(far,near,l);k=mix(k,mix(hot,core,smoothstep(.55,1.,glow)),min(1.,glow*1.5));
-float v=max(.1+.9*l,glow*(.35+.65*l))*smoothstep(.5,.28,d);gl_FragColor=vec4(k*v,v*mix(1.,1.-.75*glow,dark));}`;
+  const FS=`precision mediump float;varying float z,h,glow,pulsed;varying vec3 tint;uniform vec3 hot,core;uniform float dark;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float l=smoothstep(-.7,.75,z);vec3 k=mix(mix(tint,vec3(1.),.45*(1.-l)),mix(vec3(.3,.31,.36),vec3(1.),l),dark);k=mix(k,mix(hot,core,smoothstep(.55,1.,glow)),min(1.,mix(pulsed,glow,dark)*1.5));
+float v=max(mix(.3+.7*l,.1+.9*l,dark),glow*(.35+.65*l))*smoothstep(.5,.28,d);gl_FragColor=vec4(k*v,v*mix(1.,1.-.75*glow,dark));}`;
   const pr=gl.createProgram();
   for(const[type,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o);}
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
@@ -121,7 +125,7 @@ float v=max(.1+.9*l,glow*(.35+.65*l))*smoothstep(.5,.28,d);gl_FragColor=vec4(k*v
   for(let i=0;i<N;i++){const a=brain(),b=lock(),d=drone(),e=chip(),sat=satellite();data.set([...a.slice(0,3),...b.slice(0,3),...d.slice(0,3),...e.slice(0,3),...d.slice(3,7),R(),a[3],b[3],d[7],e[3],...sat],i*size);}
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   for(const[n,c,at]of[['a',3,0],['b',3,3],['d',3,6],['e',3,9],['s',4,12],['r',1,16],['f',4,17],['i',4,21]]){const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,size*4,at*4);}
-  for(const n of['t','as','px','sc','from','to','g','dark','rot','off','near','far','hot','core'])u[n]=gl.getUniformLocation(pr,n);
+  for(const n of['t','as','px','sc','from','to','g','dark','rot','off','hot','core','a1','a2','b1','b2'])u[n]=gl.getUniformLocation(pr,n);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   return true;
 }
@@ -137,7 +141,9 @@ function draw(){
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform1f(u.t,time);gl.uniform1f(u.as,W/H);gl.uniform1f(u.px,D*(W<760?1.25:1.65));gl.uniform1f(u.sc,sc*fit);
   gl.uniform1f(u.from,from);gl.uniform1f(u.to,to);gl.uniform1f(u.g,g);gl.uniform1f(u.dark,L?0:1);gl.uniform2f(u.rot,yaw+Math.sin(time*.45)*.42+px*.7,tilt+py*.45);gl.uniform2f(u.off,ox,oy);
-  gl.uniform3fv(u.near,L?[.11,.11,.12]:[1,1,1]);gl.uniform3fv(u.far,L?[.72,.72,.75]:[.3,.31,.36]);gl.uniform3fv(u.hot,L?[.95,.3,.1]:[1,.42,.24]);gl.uniform3fv(u.core,L?[.8,.16,.02]:[1,.86,.72]);
+  const A=COLOR[from]||COLOR[to],B=COLOR[to];
+  gl.uniform3fv(u.a1,A[0]);gl.uniform3fv(u.a2,A[1]);gl.uniform3fv(u.b1,B[0]);gl.uniform3fv(u.b2,B[1]);
+  gl.uniform3fv(u.hot,L?B[2]:[1,.42,.24]);gl.uniform3fv(u.core,L?B[2]:[1,.86,.72]);
   gl.drawArrays(gl.POINTS,0,N);
 }
 let tx=0,ty=0;
