@@ -22,9 +22,9 @@
 {let m;try{m=localStorage.getItem('mode');}catch{}const h=new Date().getHours();document.documentElement.dataset.mode=m||(h>=6&&h<18?'light':'dark');}
 </script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="top">
+<header class="bar">
   <a class="me" href="/">Jai Bhortake</a>
   <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/" aria-current="page">Contact</a></nav>
   <div class="ctl">

@@ -1,0 +1,134 @@
+{
+// Home: one cloud of points that becomes a brain, a lock, a drone and a chip, in step with the words below it.
+const $=id=>document.getElementById(id),root=document.documentElement,cv=$('scene'),stage=$('stage');
+const tabs=[...document.querySelectorAll('.topics button')],notes=[...document.querySelectorAll('.notes p')];
+const STAY=7,R=Math.random,T=Math.PI*2;            // STAY: seconds before the next shape
+const VIEW=[[1.25,.1],[-.35,.12],[.5,.32],[.6,.72]]; // turn and tilt that suit each shape
+const FIT=[1,.84,1,.8];                             // size of each shape, so it clears the text
+const still=()=>root.classList.contains('still');
+let cur=0,left=STAY,hold=false;
+
+function pick(i,stay=STAY){
+  cur=i;left=stay;
+  tabs.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0);});
+  notes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;});
+}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{pick(i,STAY*2);draw();}));
+// Wait while someone is reading or using the links
+const panel=document.querySelector('.panel');
+panel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true;});panel.addEventListener('pointerleave',()=>{hold=false;});
+panel.addEventListener('focusin',e=>{hold=e.target.matches(':focus-visible');});panel.addEventListener('focusout',()=>{hold=false;});
+
+// ---- Shapes. Each function returns one random point.
+const ball=(x,y,z,a,b,c)=>{const u=R()*T,v=Math.acos(2*R()-1);return[x+a*Math.sin(v)*Math.cos(u),y+b*Math.cos(v),z+c*Math.sin(v)*Math.sin(u)];};
+function brain(){
+  const s=R()<.5?-1:1,part=R();
+  if(part<.1){for(;;){const p=ball(s*.2,-.4,-.56,.25,.19,.27);if(Math.abs(Math.sin(p[1]*62))>.45||R()<.06)return p;}} // cerebellum
+  if(part<.13){const a=R()*T,k=R();return[.085*Math.cos(a)*(1.2-k*.4),-.38-k*.42,-.3-k*.1+.085*Math.sin(a)];}          // stem
+  const temple=part<.3;
+  for(;;){
+    const p=temple?ball(s*.36,-.27,.14,.24,.21,.48):ball(0,.1,0,.6,.56,.9);
+    if(!temple){p[0]=s*(Math.abs(p[0])+.03);if(p[1]<-.16)p[1]=-.16-(p[1]+.16)*.15;if(p[2]>.5)p[1]-=(p[2]-.5)*.22;}
+    const[x,y,z]=p,f=Math.sin(z*8.5+Math.sin(y*9+x*3)*1.5+Math.sin(z*4-y*6)*1.4)+.55*Math.sin(y*13+Math.sin(z*11)*1.6+x*6);
+    if(Math.abs(f)<.2||R()<.035){const k=1-.02*Math.abs(f);return[x*k,y*k,z*k];} // points follow the folds
+  }
+}
+function lock(){
+  if(R()<.3){const a=R()*T,b=.1;if(R()<.62){const q=R()*Math.PI;return[Math.cos(q)*(.42+b*Math.cos(a)),.5+Math.sin(q)*(.42+b*Math.cos(a)),b*Math.sin(a)];}return[(R()<.5?-1:1)*.42+b*Math.cos(a),.1+R()*.4,b*Math.sin(a)];}
+  for(;;){
+    const f=R(),p=[(R()*2-1)*.72,(R()*2-1)*.55,(R()*2-1)*.24];
+    if(f<.72){p[2]=(f<.5?1:-1)*.24;if(Math.hypot(p[0],p[1]-.08)<.14||(Math.abs(p[0])<.05&&p[1]<.08&&p[1]>-.24))continue;}
+    else if(f<.86)p[0]=Math.sign(p[0])*.72;else p[1]=Math.sign(p[1])*.55;
+    if(Math.hypot(Math.max(0,Math.abs(p[0])-.56),Math.max(0,Math.abs(p[1])-.39))>.17)continue;
+    p[1]-=.42;return p;
+  }
+}
+// Rotor points also carry the centre and radius of their circle, so the blades can spin
+function drone(){
+  const s=R(),a=R()*T,x=R()<.5?-1:1,z=R()<.5?-1:1;
+  if(s<.26)return[...ball(0,0,0,.34,.13,.5),0,0,0,0];
+  if(s<.42){const k=R(),r=.045*(1-k*.3);return[x*(.2+k*.62)+r*Math.cos(a)*.5,.02+k*.07+r*Math.sin(a),z*(.24+k*.5)+r*Math.cos(a)*.5,0,0,0,0];}
+  if(s<.5)return[x*.82+.07*Math.cos(a),.06+R()*.14,z*.74+.07*Math.sin(a),0,0,0,0];
+  if(s<.84)return[(R()<.5?0:Math.PI)+(R()-.5)*.34,.22,x*z,x*.82,z*.74,.42*Math.sqrt(R()),1];
+  if(s<.92)return[x*.82+.43*Math.cos(a),.22,z*.74+.43*Math.sin(a),0,0,0,0];
+  if(s<.96)return[...ball(0,-.17,.34,.1,.1,.1),0,0,0,0];
+  const k=R();return[x*.26,k<.5?-.1-k*.5:-.35,k<.5?z*.2:(R()-.5)*.8,0,0,0,0];
+}
+function chip(){
+  const s=R(),q=R()*4|0,turn=(x,y,z)=>q===0?[x,y,z]:q===1?[-z,y,x]:q===2?[-x,y,-z]:[z,y,-x],n=(R()*11|0)-5,pos=n*.118;
+  if(s<.3){ // legs on all four sides
+    const k=R(),w=(R()-.5)*.05;return k<.4?turn(.74+k*.3,.02,pos+w):k<.65?turn(.86+(k-.4)*.16,.02-(k-.4)*.72,pos+w):turn(.9+(k-.65)*.42,-.16,pos+w);
+  }
+  if(s<.46){ // edge of the package
+    const y=R()<.5?(R()<.5?.1:-.06):-.06+R()*.16;return turn(.74,y,(R()*2-1)*.74);
+  }
+  if(s<.72){ // tracks from the core to the legs: straight, diagonal, straight
+    const a=.3+.045*Math.abs(n%2),start=n*.05,b=.44+Math.abs(pos-start)*.5,x=.3+R()*.44,k=Math.max(0,Math.min(1,(x-a)/(b-a)));return turn(x,.1,start+(pos-start)*k+(R()-.5)*.008);
+  }
+  if(s<.94){ // raised core with a fine grid
+    if(R()<.3)return turn(.29,.1+R()*.07,(R()*2-1)*.29);
+    const g=.0725,u=(Math.round(R()*8)-4)*g,v=(R()*2-1)*.29;return R()<.5?[u,.17,v]:[v,.17,u];
+  }
+  if(s<.955){const a=R()*T,r=.045*Math.sqrt(R());return[-.6+r*Math.cos(a),.1,.6+r*Math.sin(a)];} // pin 1 mark
+  return[(R()*2-1)*.74,.1,(R()*2-1)*.74];
+}
+
+// ---- Drawing
+const gl=cv.getContext('webgl',{antialias:true,alpha:true});
+let W=0,H=0,D=1,ox=0,oy=0,sc=.5,w=[0,0,0,0],yaw=VIEW[0][0],tilt=VIEW[0][1],time=0,prev=0,u={},px=0,py=0,ready=false;
+const N=innerWidth<760?17000:30000;
+function start(){
+  const VS=`attribute vec3 a,b,d,e;attribute vec4 s;attribute float r;uniform float t,as,px,sc;uniform vec4 w;uniform vec2 rot,off;varying float z,h;
+void main(){vec3 o=d;if(s.w>.5){float q=d.x+t*9.*d.z;o=vec3(s.x+cos(q)*s.z,d.y,s.y+sin(q)*s.z);}
+vec3 p=a*w.x+b*w.y+o*w.z+e*w.w;float m=1.-max(max(w.x,w.y),max(w.z,w.w));
+p+=m*1.3*vec3(sin(r*91.+t),sin(r*57.+t*1.3),cos(r*133.+t));p+=.004*vec3(sin(t*2.+r*40.),cos(t*1.7+r*70.),0.);
+float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
+p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+z=p.z;h=r;float k=3.4/(3.4-p.z);gl_Position=vec4((p.x*k*sc)/as+off.x,p.y*k*sc+off.y,0.,1.);gl_PointSize=px*k*(r>.97?1.9:1.15);}`;
+  const FS=`precision mediump float;varying float z,h;uniform vec3 near,far,hot;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float l=smoothstep(-.7,.75,z);vec3 k=mix(far,near,l);if(h>.8)k=mix(k,hot,.35+.65*l);
+gl_FragColor=vec4(k,1.)*(.1+.9*l)*smoothstep(.5,.28,d);}`;
+  const pr=gl.createProgram();
+  for(const[type,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o);}
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  const size=17,data=new Float32Array(N*size);
+  for(let i=0;i<N;i++){const d=drone();data.set([...brain(),...lock(),d[0],d[1],d[2],...chip(),d[3],d[4],d[5],d[6],R()],i*size);}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  for(const[n,c,at]of[['a',3,0],['b',3,3],['d',3,6],['e',3,9],['s',4,12],['r',1,16]]){const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,size*4,at*4);}
+  for(const n of['t','as','px','sc','w','rot','off','near','far','hot'])u[n]=gl.getUniformLocation(pr,n);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  return true;
+}
+function measure(){
+  const c=cv.getBoundingClientRect(),s=stage.getBoundingClientRect();W=c.width;H=c.height;if(!W||!ready)return;
+  D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);
+  ox=((s.left+s.width/2-c.left)/W)*2-1;oy=1-((s.top+s.height/2-c.top)/H)*2;
+  sc=Math.min(s.height/H*.98,s.width/H*.72);draw();
+}
+function draw(){
+  if(!ready||!W)return;
+  if(still()){w=[0,1,2,3].map(i=>+(i===cur));[yaw,tilt]=VIEW[cur];}
+  const L=root.dataset.mode==='light',fit=w.reduce((n,v,i)=>n+v*FIT[i],0)+.9*(1-w[0]-w[1]-w[2]-w[3]);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(u.t,time);gl.uniform1f(u.as,W/H);gl.uniform1f(u.px,D*(W<760?1.25:1.65));gl.uniform1f(u.sc,sc*fit);
+  gl.uniform4fv(u.w,w);gl.uniform2f(u.rot,yaw+(still()?0:Math.sin(time*.45)*.42)+px*.7,tilt+py*.45);gl.uniform2f(u.off,ox,oy);
+  gl.uniform3fv(u.near,L?[.11,.11,.12]:[1,1,1]);gl.uniform3fv(u.far,L?[.72,.72,.75]:[.3,.31,.36]);gl.uniform3fv(u.hot,L?[.88,.27,.09]:[1,.45,.31]);
+  gl.drawArrays(gl.POINTS,0,N);
+}
+let tx=0,ty=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;}});
+document.addEventListener('pointerleave',()=>{tx=ty=0;});
+function frame(now){
+  requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(still())return;
+  time+=dt;if(!hold)left-=dt;if(left<=0)pick((cur+1)%4);
+  tabs[cur].style.setProperty('--p',Math.max(0,Math.min(1,1-left/STAY)));
+  const f=1-Math.exp(-dt*3.2);w=w.map((v,i)=>v+((i===cur)-v)*f);yaw+=(VIEW[cur][0]-yaw)*f;tilt+=(VIEW[cur][1]-tilt)*f;px+=(tx-px)*f;py+=(ty-py)*f;
+  draw();
+}
+pick(0);
+if(gl){ready=start();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;});cv.addEventListener('webglcontextrestored',()=>{ready=start();measure();});}
+new ResizeObserver(measure).observe(stage);new ResizeObserver(measure).observe(cv);
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['class','data-mode']});
+document.fonts?.ready.then(measure);
+requestAnimationFrame(frame);
+}

@@ -26,71 +26,6 @@ function drone(c,x,y,s,t,color=INK,shade='#a1a1a6',lens=CORAL){
   c.restore();
 }
 
-// Home: a real photo, drawn whole and untouched. The searchlight shows a brighter version with hidden labels.
-// top: how far down the photo starts (the sky above it is continued). x: the part kept in view on a narrow screen.
-const scenes={
-  dark:{src:'/home-dark.webp',top:0,x:.5,shade:.72,dim:.16},
-  light:{src:'/home-light.webp',top:.2,x:.48}
-};
-const light=()=>document.documentElement.dataset.mode==='light';
-const photos={};
-function hero(){
-  let base,scan,W,H,wide,dx,dy;
-  const layer=d=>{const e=document.createElement('canvas');e.width=Math.round(W*d);e.height=Math.round(H*d);const c=e.getContext('2d');c.scale(d,d);c.imageSmoothingQuality='high';return[e,c];};
-  return{
-    size(w,h,d){
-      W=w;H=h;wide=w>900;
-      const L=light(),s=scenes[L?'light':'dark'],im=photos[s.src],ok=im&&im.naturalWidth;let a,c,g;
-      [base,a]=layer(d);[scan,c]=layer(d);
-      for(const k of[a,c]){k.fillStyle=L?'#eef1f5':'#050507';k.fillRect(0,0,W,H);}
-      if(ok){
-        const y=H*(wide?s.top:Math.max(s.top,s.small??.3)),z=Math.max(W/im.naturalWidth,(H-y)/im.naturalHeight),iw=im.naturalWidth*z,ih=im.naturalHeight*z,x=clamp(W/2-iw*s.x,W-iw,0);
-        const row=document.createElement('canvas');row.width=12;row.height=1;const rc=row.getContext('2d');rc.imageSmoothingQuality='high';rc.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.02,0,0,12,1);
-        for(const k of[a,c]){
-          k.drawImage(im,x,y,iw,ih);
-          if(y>0){ // continue the sky upwards, and blend it into the photo
-            const[sky,q]=layer(1);q.drawImage(row,.5,0,11,1,x,0,iw,H);q.globalCompositeOperation='destination-in';g=q.createLinearGradient(0,y,0,y+H*.14);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');q.fillStyle=g;q.fillRect(0,0,W,H);
-            k.drawImage(sky,0,0,W,H);
-          }
-        }
-        if(!L){g=a.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(0,0,0,${s.shade})`);g.addColorStop(.75,`rgba(0,0,0,${s.dim})`);a.fillStyle=g;a.fillRect(0,0,W,H);}
-      }else if(!s.src){ // no photo: a fine grid of dots
-        for(const[k,col]of[[a,L?'#c9c9ce':'#2c2c2e'],[c,L?'#ff7350':'#ff9a80']]){k.fillStyle=col;for(let y=14;y<H;y+=28)for(let x=14;x<W;x+=28){k.beginPath();k.arc(x,y,1.3,0,TAU);k.fill();}}
-      }
-      if(ok){ // the light from the drone
-        c.globalCompositeOperation=L?'multiply':'screen';g=c.createLinearGradient(0,0,0,H);
-        g.addColorStop(0,L?'#ffc9ba':'#2a1c14');g.addColorStop(1,L?'#ffb3a0':'#4a2f20');c.fillStyle=g;c.fillRect(0,0,W,H);
-        if(!L){c.globalCompositeOperation='color-dodge';c.fillStyle='#4a423c';c.fillRect(0,0,W,H);}
-        c.globalCompositeOperation='source-over';
-      }
-      const topics=wide?[['GraphRAG',.50,.62],['Firmware',.60,.82],['RF signals',.68,.60],['AI agents',.77,.74],['CVE-2025-6982',.86,.88],['Brain waves',.93,.63]]
-                       :[['GraphRAG',.2,.8],['Firmware',.5,.79],['Brain waves',.8,.8],['CVE-2025-6982',.3,.9],['RF signals',.78,.91]];
-      for(const[t,u,v]of topics){
-        c.font=`600 ${wide?18:15}px ${FONT}`;const tw=c.measureText(t).width,x=clamp(W*u,tw/2+18,W-tw/2-18),y=H*v;
-        c.fillStyle=CORAL;c.beginPath();c.roundRect(x-tw/2-14,y-18,tw+28,36,18);c.fill();
-        text(c,t,x,y+1,{align:'center',size:wide?18:15,w:600,color:'#240a04'});
-      }
-    },
-    draw(c,t,p,still){
-      const lo=wide?.5:.14,hi=wide?.94:.86;
-      let tx=lerp(lo,hi,.5+.5*Math.sin(t*.19+.9))*W,ty=H*(wide?.34+.17*Math.sin(t*.31):.6+.05*Math.sin(t*.34));
-      if(p.on){ // follow the pointer in both directions, but stay clear of the name and links
-        ty=clamp(p.y,H*(wide?.1:.56),H*.76);
-        tx=clamp(p.x,wide?lerp(W*.58,W*.07,clamp((ty/H-.56)/.1,0,1)):W*.12,W*.94);
-      }
-      const f=still?1:.06;dx=dx==null||still?tx:lerp(dx,tx,f);dy=dy==null||still?ty:lerp(dy,ty,f);
-      if(dx>W)dx=tx;
-      c.drawImage(base,0,0,W,H);
-      const y0=dy+16,half=Math.max(wide?95:62,(wide?170:105)*(H-dy)/(H*(wide?.62:.42)));
-      c.save();c.beginPath();c.moveTo(dx-5,y0);c.lineTo(dx-half,H);c.lineTo(dx+half,H);c.lineTo(dx+5,y0);c.closePath();c.clip();
-      c.drawImage(scan,0,0,W,H);
-      const b=c.createLinearGradient(0,y0,0,H),k=light()?'#ff7350':'#fff3e6';b.addColorStop(0,k+'b0');b.addColorStop(.4,k+'2b');b.addColorStop(1,k+'00');
-      c.fillStyle=b;c.fillRect(0,0,W,H);c.restore();
-      light()?drone(c,dx,dy,wide?1.25:.85,t,'#1d1d1f','#6e6e73'):drone(c,dx,dy,wide?1.25:.85,t);
-    }
-  };
-}
-
 const views={
   // Hex dump with a scanning band that names the weak spots
   firmware(){
@@ -114,7 +49,7 @@ const views={
     const src=[['PDF','page 12'],['Image','pump photo'],['Audio','02:14'],['Video','07:31']];
     return{draw(c,t,p,W,H){
       const k=p.on?clamp(Math.floor(p.y/H*4),0,3):Math.floor(t/3.2)%4,[a,b,hit]=q[k];
-      const bw=Math.min(210,W*.43),sw=Math.min(190,W*.36),sx=W-sw-20,gap=H/4,cy=H/2;
+      const bw=Math.min(210,W*.45),sw=Math.min(190,W*.4),sx=W-sw-20,gap=H/4,cy=H/2;
       for(let i=0;i<4;i++){
         const y=gap*(i+.5),on=i===hit,x0=20+bw,x1=sx,m=(x0+x1)/2;
         c.strokeStyle=on?CORAL:DIM;c.lineWidth=on?3:1.5;c.beginPath();c.moveTo(x0,cy);c.bezierCurveTo(m,cy,m,y,x1,y);c.stroke();
@@ -129,7 +64,7 @@ const views={
         text(c,src[i][0],sx+46,y-9,{size:15,w:700,color:ic});text(c,src[i][1],sx+46,y+10,{size:13,color:on?'#240a04':SOFT});
       }
       c.fillStyle=INK;c.beginPath();c.roundRect(20,cy-42,bw,84,14);c.fill();
-      const s=W<430?13:16;text(c,a,34,cy-11,{size:s,w:700,color:DEEP});text(c,b,34,cy+11,{size:s,w:700,color:DEEP});
+      const s=W<350?11.5:W<430?13:16;text(c,a,34,cy-11,{size:s,w:700,color:DEEP});text(c,b,34,cy+11,{size:s,w:700,color:DEEP});
     }};
   },
   // Radar sweep; the pointer steers one drone and leaves a flight path
@@ -189,23 +124,22 @@ const views={
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let moving=!calm.matches,time=2,prev=0,raf=0;
 try{const s=localStorage.getItem('motion');if(s)moving=s==='on';}catch{}
-const all=[...document.querySelectorAll('canvas:not([data-lab])')].map(el=>{
-  const o={el,c:el.getContext('2d'),v:el.id==='scene'?hero():views[el.dataset.v](),p:{x:0,y:0,on:false},seen:false,W:0,H:0,hero:el.id==='scene'};
-  const target=o.hero?el.parentElement:el;
+const all=[...document.querySelectorAll('canvas[data-v]')].map(el=>{
+  const o={el,c:el.getContext('2d'),v:views[el.dataset.v](),p:{x:0,y:0,on:false},seen:false,W:0,H:0};
   const move=e=>{const b=el.getBoundingClientRect();o.p.x=e.clientX-b.left;o.p.y=e.clientY-b.top;o.p.on=true;if(!moving)paint(o);};
-  target.addEventListener('pointermove',move);target.addEventListener('pointerdown',move);
-  target.addEventListener('pointerleave',()=>{o.p.on=false;if(!moving)paint(o);});
-  target.addEventListener('pointercancel',()=>{o.p.on=false;});
+  el.addEventListener('pointermove',move);el.addEventListener('pointerdown',move);
+  el.addEventListener('pointerleave',()=>{o.p.on=false;if(!moving)paint(o);});
+  el.addEventListener('pointercancel',()=>{o.p.on=false;});
   return o;
 });
 function paint(o){
   if(!o.W)return;const d=o.d;o.c.setTransform(d,0,0,d,0,0);o.c.clearRect(0,0,o.W,o.H);
-  o.hero?o.v.draw(o.c,time,o.p,!moving):o.v.draw(o.c,time,o.p,o.W,o.H,!moving);
+  o.v.draw(o.c,time,o.p,o.W,o.H,!moving);
 }
 function size(o){
   const W=o.el.clientWidth,H=o.el.clientHeight;if(!W||!H)return;
   o.W=W;o.H=H;o.d=Math.min(2,devicePixelRatio||1);o.el.width=W*o.d;o.el.height=H*o.d;
-  if(o.v.size)o.v.size(W,H,o.d);paint(o);
+  paint(o);
 }
 function loop(now){
   time+=Math.min(.05,(now-prev)/1000);prev=now;
@@ -217,13 +151,6 @@ const ro=new ResizeObserver(es=>{for(const e of es)size(all.find(o=>o.el===e.tar
 const io=new IntersectionObserver(es=>{for(const e of es)all.find(o=>o.el===e.target).seen=e.isIntersecting;});
 for(const o of all){ro.observe(o.el);io.observe(o.el);}
 document.addEventListener('visibilitychange',run);
-const scene=all.find(o=>o.hero);
-// Only the photo for the current mode is downloaded
-function load(){
-  if(!scene)return;const src=scenes[light()?'light':'dark'].src;if(!src||photos[src])return;
-  const im=photos[src]=new Image();im.onload=()=>size(scene);im.src=src;
-}
-load();
 document.fonts?.ready.then(()=>all.forEach(size));
 
 document.getElementById('year').textContent=Math.max(2027,new Date().getFullYear());
@@ -236,12 +163,11 @@ show();run();
 const modeBtn=document.getElementById('mode'),auto=()=>{const h=new Date().getHours();return h>=6&&h<18?'light':'dark';};
 let picked=null;try{picked=localStorage.getItem('mode');}catch{}
 function setMode(m){
-  const root=document.documentElement,change=root.dataset.mode!==m;root.dataset.mode=m;
+  const root=document.documentElement;if(root.dataset.mode!==m)root.dataset.mode=m;
   modeBtn.title=m==='light'?'Dark mode':'Light mode';modeBtn.setAttribute('aria-label','Switch to '+modeBtn.title.toLowerCase());
-  if(change&&scene){load();size(scene);}
 }
 modeBtn.addEventListener('click',()=>{
-  const m=light()?'dark':'light';picked=m===auto()?null:m;
+  const m=document.documentElement.dataset.mode==='light'?'dark':'light';picked=m===auto()?null:m;
   try{picked?localStorage.setItem('mode',picked):localStorage.removeItem('mode');}catch{}
   setMode(m);
 });

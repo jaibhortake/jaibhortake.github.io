@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jai Bhortake</title>
-<meta name="description" content="Jai Bhortake: AI, Security and Embedded Systems. Experience, projects, research and contact.">
+<meta name="description" content="Jai Bhortake: AI, Security, Embedded Systems and Chip Design. Experience, projects, research and contact.">
 <meta property="og:title" content="Jai Bhortake">
-<meta property="og:description" content="Jai Bhortake: AI, Security and Embedded Systems. Experience, projects, research and contact.">
+<meta property="og:description" content="Jai Bhortake: AI, Security, Embedded Systems and Chip Design. Experience, projects, research and contact.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaibhortake.github.io/">
 <meta property="og:image" content="https://jaibhortake.github.io/preview.png">
@@ -24,12 +24,12 @@
 {const p={experience:'experience',projects:'projects',lab:'lab',research:'research',background:'background',volunteering:'background',contact:'contact'}[location.hash.slice(1)];if(p)location.replace('/'+p+'/');}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://jaibhortake.github.io/","mainEntity":{"@type":"Person","name":"Jai Bhortake","url":"https://jaibhortake.github.io/","jobTitle":"GenAI Engineer","worksFor":{"@type":"Organization","name":"Accionlabs"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"knowsAbout":["Generative AI","Cybersecurity","Embedded systems","Machine learning"],"sameAs":["https://www.linkedin.com/in/jai-bhortake","https://github.com/jaibhortake","https://scholar.google.com/citations?user=wswxxr4AAAAJ","https://www.researchgate.net/profile/Jai-Bhortake","https://sciprofiles.com/profile/4741532","https://www.credly.com/users/jai-bhortake"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://jaibhortake.github.io/","mainEntity":{"@type":"Person","name":"Jai Bhortake","url":"https://jaibhortake.github.io/","jobTitle":"GenAI Engineer","worksFor":{"@type":"Organization","name":"Accionlabs"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"knowsAbout":["Generative AI","Cybersecurity","Embedded systems","Chip design","Machine learning"],"sameAs":["https://www.linkedin.com/in/jai-bhortake","https://github.com/jaibhortake","https://scholar.google.com/citations?user=wswxxr4AAAAJ","https://www.researchgate.net/profile/Jai-Bhortake","https://sciprofiles.com/profile/4741532","https://www.credly.com/users/jai-bhortake"]}}
 </script>
 </head>
-<body class="home">
+<body id="top" class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="top">
+<header class="bar">
   <a class="me" href="/">Jai Bhortake</a>
   <nav id="nav" aria-label="Pages"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/research/">Research</a><a href="/background/">Background</a><a href="/contact/">Contact</a></nav>
   <div class="ctl">
@@ -42,15 +42,21 @@
 
 <main id="main">
 <section class="hero">
-  <canvas id="scene" role="img" aria-label="A drone flying over the Manhattan skyline. Its searchlight reveals labels for the topics Jai works on."></canvas>
-  <div class="intro">
-    <h1>Jai Bhortake</h1>
-    <p class="role">AI, Security and Embedded Systems</p>
-    <p class="quote">“Stay Hungry, Stay Foolish.”</p>
+  <canvas id="scene" role="img" aria-label="A cloud of points that forms a brain, a lock, a drone and a chip."></canvas>
+  <h1>Jai Bhortake</h1>
+  <p class="quote">“Stay Hungry, Stay Foolish.”</p>
+  <div id="stage"></div>
+  <div class="panel">
+    <div class="topics" role="group" aria-label="What I work on"><button type="button" aria-pressed="true">AI</button><button type="button" aria-pressed="false">Security</button><button type="button" aria-pressed="false">Embedded Systems</button><button type="button" aria-pressed="false">Chip Design</button></div>
+    <div class="notes">
+      <p class="on">I build AI agents and search systems that answer from your own documents and show their sources. <a href="/projects/#omnirag">See Multimodal RAG</a></p>
+      <p>I find weaknesses in routers, firmware and drones, and report them so they can be fixed. One of them is CVE-2025-6982. <a href="/research/">See the research</a></p>
+      <p>I connect sensors, radio and small computers to software, from a brain-sensing headset to drone detection. <a href="/projects/#drones">See the drone platform</a></p>
+      <p>I design digital logic in SystemVerilog, such as a gateway that checks stock orders and makes each decision in 7 clock cycles. <a href="/projects/#risk-gateway">See the FPGA gateway</a></p>
+    </div>
     <p class="acts"><a class="btn" href="/projects/">See projects</a><a class="btn line" href="mailto:jairupeshbhortake@gmail.com">Email me</a></p>
     <p class="links"><a href="https://www.linkedin.com/in/jai-bhortake">LinkedIn</a><a href="https://github.com/jaibhortake">GitHub</a><a href="https://scholar.google.com/citations?user=wswxxr4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Jai-Bhortake">ResearchGate</a><a href="https://sciprofiles.com/profile/4741532">SciProfiles</a><a href="https://www.credly.com/users/jai-bhortake">Credly</a></p>
   </div>
-  <p class="hint">Fly the drone with your pointer. Press / to find anything.</p>
 </section>
 </main>
 
@@ -66,6 +72,7 @@
   <p class="keys">Try <button type="button">projects</button><button type="button">papers</button><button type="button">awards</button><button type="button">skills</button><button type="button">certifications</button><button type="button">volunteering</button><button type="button">contact</button><button type="button">help</button></p>
 </dialog>
 <script src="/script.js"></script>
+<script src="/home.js"></script>
 <script src="/terminal.js"></script>
 </body>
 </html>
