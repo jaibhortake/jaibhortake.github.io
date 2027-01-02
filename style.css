@@ -97,11 +97,6 @@ body:not(.home) main{padding:clamp(48px,8vw,104px) var(--g) clamp(64px,8vw,112px
 .topics button::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:1px;background:var(--accent);transform:scaleX(0);transform-origin:left}
 .topics [aria-pressed=true]::after{transform:scaleX(var(--p,1))}
 .still .topics [aria-pressed=true]::after{transform:none}
-.notes{display:grid;max-width:40em;margin:10px auto 0;font-size:18px;line-height:1.45}
-.notes p{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
-.notes .on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .2s,transform .6s .2s var(--ease),visibility 0s .2s}
-.notes a{color:var(--accent);white-space:nowrap}
-.notes a:hover{text-decoration:underline;text-underline-offset:4px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:var(--coral);color:#2a0b03;font-weight:600;transition:background .2s,transform .3s var(--ease)}
 .btn:hover{background:#ff8f72}
@@ -190,7 +185,6 @@ article .body{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){
   .topics{gap:0 12px}
   .topics button{font-size:15px}
-  .notes{font-size:16px}
   .hero .links{gap:0 20px}
   .bg,.grid3{grid-template-columns:minmax(0,1fr)}
   .card{border-radius:22px}

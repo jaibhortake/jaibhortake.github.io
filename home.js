@@ -1,7 +1,7 @@
 {
 // Home: one cloud of points that becomes a brain, a lock, a drone and a chip, in step with the words below it.
 const $=id=>document.getElementById(id),root=document.documentElement,cv=$('scene'),stage=$('stage');
-const tabs=[...document.querySelectorAll('.topics button')],notes=[...document.querySelectorAll('.notes p')];
+const tabs=[...document.querySelectorAll('.topics button')];
 const STAY=7,R=Math.random,T=Math.PI*2;            // STAY: seconds before the next shape
 const VIEW=[[1.25,.1],[-.35,.12],[.5,.32],[.6,.72]]; // turn and tilt that suit each shape
 const FIT=[1,.84,1,.8];                             // size of each shape, so it clears the text
@@ -11,10 +11,9 @@ let cur=0,left=STAY,hold=false;
 function pick(i,stay=STAY){
   cur=i;left=stay;
   tabs.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',0);});
-  notes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;});
 }
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{pick(i,STAY*2);draw();}));
-// Wait while someone is reading or using the links
+// Wait while someone is using the words or links
 const panel=document.querySelector('.panel');
 panel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true;});panel.addEventListener('pointerleave',()=>{hold=false;});
 panel.addEventListener('focusin',e=>{hold=e.target.matches(':focus-visible');});panel.addEventListener('focusout',()=>{hold=false;});
